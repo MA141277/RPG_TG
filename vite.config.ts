@@ -1,3 +1,4 @@
+import { createPsdAssetMiddleware } from "./tools/spine-psd-save.mjs";
 import { cpSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, isAbsolute, relative, resolve } from "node:path";
 import { defineConfig } from "vite";
@@ -114,11 +115,12 @@ export default defineConfig({
   appType: "mpa",
   server: {
     watch: {
-      ignored: ["**/.worktrees/**"],
+      ignored: ["**/.worktrees/**", "**/src/faxian/leg/psd-imports/**"],
     },
   },
   plugins: [
     createScenarioPackPublishPlugin(),
+    { name: "spine-psd-asset-save", configureServer(server) { server.middlewares.use(createPsdAssetMiddleware(__dirname)); } },
     {
       name: "spine-editor-json-save",
       configureServer(server) {

@@ -1,0 +1,160 @@
+SimulatorInstance.post(`/user/code/redeem`, params);
+  }
+};
+const transformRecommendation = (data) => {
+  if (!data || !data.resources) return data;
+  const transformResources = (resources) => {
+    return {
+      chat_url: resources.chat_url ? formatResourceUrl(`dynamic-assets/memorial-cards/${resources.chat_url}`, { lowercase: true }) : void 0,
+      face_url: resources.face_url ? formatResourceUrl(`dynamic-assets/memorial-cards/${resources.face_url}`, { lowercase: true }) : void 0,
+      card_url: resources.card_url ? formatResourceUrl(`dynamic-assets/memorial-cards/${resources.card_url}`, { lowercase: true }) : void 0,
+      discuss_url: resources.discuss_url ? formatResourceUrl(`dynamic-assets/memorial-cards/${resources.discuss_url}`, { lowercase: true }) : void 0
+    };
+  };
+  return {
+    ...data,
+    resources: transformResources(data.resources)
+  };
+};
+const recommendation = {
+  /** 获取当前回合的举荐大臣 */
+  getRecommendation: async () => {
+    const res = await SimulatorInstance.get("/v1/recommendation");
+    return {
+      ...res,
+      data: res.data ? res.data.map(transformRecommendation) : null
+    };
+  },
+  /** 处理举荐（同意/驳回/修改官职） */
+  handleRecommendation: (params) => SimulatorInstance.post("/v1/recommendation/handle", params)
+};
+const byteToHex = [];
+for (let i2 = 0; i2 < 256; ++i2) {
+  byteToHex.push((i2 + 256).toString(16).slice(1));
+}
+function unsafeStringify(arr, offset = 0) {
+  return (byteToHex[arr[offset + 0]] + byteToHex[arr[offset + 1]] + byteToHex[arr[offset + 2]] + byteToHex[arr[offset + 3]] + "-" + byteToHex[arr[offset + 4]] + byteToHex[arr[offset + 5]] + "-" + byteToHex[arr[offset + 6]] + byteToHex[arr[offset + 7]] + "-" + byteToHex[arr[offset + 8]] + byteToHex[arr[offset + 9]] + "-" + byteToHex[arr[offset + 10]] + byteToHex[arr[offset + 11]] + byteToHex[arr[offset + 12]] + byteToHex[arr[offset + 13]] + byteToHex[arr[offset + 14]] + byteToHex[arr[offset + 15]]).toLowerCase();
+}
+let getRandomValues;
+const rnds8 = new Uint8Array(16);
+function rng() {
+  if (!getRandomValues) {
+    if (typeof crypto === "undefined" || !crypto.getRandomValues) {
+      throw new Error("crypto.getRandomValues() not supported. See https://github.com/uuidjs/uuid#getrandomvalues-not-supported");
+    }
+    getRandomValues = crypto.getRandomValues.bind(crypto);
+  }
+  return getRandomValues(rnds8);
+}
+const randomUUID = typeof crypto !== "undefined" && crypto.randomUUID && crypto.randomUUID.bind(crypto);
+const native = { randomUUID };
+function v4(options, buf, offset) {
+  if (native.randomUUID && true && !options) {
+    return native.randomUUID();
+  }
+  options = options || {};
+  const rnds = options.random ?? options.rng?.() ?? rng();
+  if (rnds.length < 16) {
+    throw new Error("Random bytes length must be >= 16");
+  }
+  rnds[6] = rnds[6] & 15 | 64;
+  rnds[8] = rnds[8] & 63 | 128;
+  return unsafeStringify(rnds);
+}
+const generateNonce = () => {
+  const len = Math.floor(Math.random() * 44) + 20;
+  return (v4() + v4()).replace(/-/g, "").slice(0, len);
+};
+const payment = {
+  getRechargeUserInfo: () => {
+    return SimulatorInstance.post("/v1/billing/recharge/user-info");
+  },
+  getTiers: () => {
+    return SimulatorInstance.post("/v1/billing/recharge/tiers");
+  },
+  createPurchase: (payload) => {
+    return SimulatorInstance.post("/v1/billing/recharge/create", {
+      tier_id: payload.tier_id,
+      nonce: generateNonce()
+    });
+  },
+  finalizePurchase: (orderId) => {
+    return SimulatorInstance.post("/v1/billing/recharge/finalize", { order_id: orderId, nonce: generateNonce() });
+  },
+  getTransactions: (params) => {
+    return SimulatorInstance.post("/v1/billing/wallet/transactions", {
+      page_num: params.pageNum,
+      page_size: params.pageSize,
+      tx_type: params.txType,
+      start_time: params.startTime,
+      end_time: params.endTime
+    });
+  },
+  getWalletBalance: () => {
+    return SimulatorInstance.post("/v1/billing/wallet/balance");
+  },
+  getCompensationPending: () => {
+    return SimulatorInstance.post("/v1/billing/wallet/compensation/pending");
+  },
+  claimCompensation: () => {
+    return SimulatorInstance.post("/v1/billing/wallet/compensation/claim", { nonce: generateNonce() });
+  }
+};
+const npcChat = {
+  prepare: (params) => SimulatorInstance.post("/byok/npc/chat/prepare", params),
+  finalize: (params) => SimulatorInstance.post("/byok/npc/chat/finalize", params)
+};
+const memoryCompression = {
+  check: (params) => SimulatorInstance.post("/byok/memory-compression/check", params),
+  finalize: (params) => SimulatorInstance.post("/byok/memory-compression/finalize", params)
+};
+const courtDiscussion = {
+  start: (params) => SimulatorInstance.post("/byok/court-discussion/start", params),
+  nextRound: (params) => SimulatorInstance.post("/byok/court-discussion/next-round", params),
+  summaryPrepare: (params) => SimulatorInstance.post("/byok/court-discussion/summary/prepare", params),
+  summaryFinalize: (params) => SimulatorInstance.post("/byok/court-discussion/summary/finalize", params)
+};
+const edict = {
+  refinePrepare: (params) => SimulatorInstance.post("/byok/edict/refine/prepare", params),
+  // 后端 EdictRefineFinalizeRequest 入参为 llm_response（嵌套 envelope），
+  // 原 full_response/model/usage 是 NPC chat 的形状，属过时声明，此处修正对齐。
+  refineFinalize: (params) => SimulatorInstance.post("/byok/edict/refine/finalize", params),
+  confirmStart: (params) => SimulatorInstance.post("/byok/edict/confirm/start", params),
+  // 三阶段推演循环：回传单轮响应 + seq（幂等），服务端推进一步。
+  confirmAdvance: (params) => SimulatorInstance.post("/byok/edict/confirm/advance", params),
+  confirmFinalize: (params) => SimulatorInstance.post("/byok/edict/confirm/finalize", params),
+  endgameFinalize: (params) => SimulatorInstance.post("/byok/edict/confirm/endgame_finalize", params)
+};
+const byok = {
+  npcChat,
+  memoryCompression,
+  courtDiscussion,
+  edict,
+  session: {
+    abort: (params) => SimulatorInstance.post("/byok/session/abort", params)
+  },
+  error: {
+    report: (params) => SimulatorInstance.post("/byok/error/report", params)
+  }
+};
+const modBackend = {
+  registerMod: (payload) => SimulatorInstance.post("/v1/workshop/mod/register", payload),
+  notifyModUploaded: (itemId, payload) => SimulatorInstance.post(`/v1/workshop/mod/${itemId}/uploaded`, payload),
+  getModStatus: (modId) => SimulatorInstance.get(`/v1/workshop/mod/${modId}/status`),
+  offlineMod: (modId) => SimulatorInstance.post(`/v1/workshop/mod/${modId}/offline`),
+  getMyMods: async (params) => {
+    const response = await SimulatorInstance.get("/v1/workshop/mod/mine", { params });
+    return response.data;
+  }
+};
+const scenario = {
+  // GET
+  // /api/scenario/check-version
+  // 检查剧本版本更新
+  checkVersion: () => {
+    return SimulatorInstance.get(`/scenario/check-version`);
+  }
+};
+const decisions = {
+  list: () => SimulatorInstance.post("/v1/decisions/list", {}),
+  execute: (params) => 

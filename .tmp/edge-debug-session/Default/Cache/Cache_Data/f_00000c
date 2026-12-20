@@ -1,0 +1,5000 @@
+{
+  "format": "spine-node-timeline-editor",
+  "version": 1,
+  "name": "original-and-reassembly-separated-parts",
+  "fps": 10,
+  "duration": 20,
+  "nodes": [
+    {
+      "id": "piece-psd-1",
+      "name": "Back Hair",
+      "parentId": null,
+      "parentEndpoint": "end",
+      "x": 66.566529562982,
+      "y": 688.2281105398458,
+      "rotation": 0,
+      "length": 4,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "piece",
+      "bowRig": null,
+      "bindPose": {
+        "x": 66.566529562982,
+        "y": 688.2281105398458,
+        "rotation": 0,
+        "length": 4,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": {
+        "image": "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Back-Hair.png",
+        "imageVariants": [
+          "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Back-Hair.png"
+        ],
+        "chainTo": null,
+        "width": 1024,
+        "alpha": 1,
+        "layer": 10,
+        "meshCols": 4,
+        "meshRows": 12,
+        "anchorX": 0,
+        "lengthScale": 1,
+        "reverse": false,
+        "segments": false,
+        "rotationOffset": 0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "lineColor": null,
+        "lower": null,
+        "fullSkin": true,
+        "skinBoneIds": [],
+        "restPart": {
+          "partId": "piece-psd-1",
+          "x": 0,
+          "y": 0,
+          "scale": 0.6849485861182519,
+          "rotation": 0,
+          "parentBoneId": null,
+          "rigidParentType": "piece",
+          "rigidParentId": "piece-psd-4",
+          "anchorX": 0,
+          "anchorY": 1
+        },
+        "scarfEnabled": false,
+        "scarfSplit": 0.52,
+        "scarfRootX": 0.52,
+        "scarfRootY": 0.6,
+        "scarfLength": 0.55,
+        "scarfAngle": 154,
+        "scarfStiffness": 0.06,
+        "scarfDamping": 0.84,
+        "scarfGravity": 420,
+        "scarfWave": 1,
+        "hemEnabled": false,
+        "hemX": 0.5,
+        "hemY": 0.68,
+        "hemLength": 0.75,
+        "hemAngle": 90
+      }
+    },
+    {
+      "id": "piece-psd-2",
+      "name": "Screen-left Arm",
+      "parentId": null,
+      "parentEndpoint": "end",
+      "x": 66.566529562982,
+      "y": 688.2281105398458,
+      "rotation": 0,
+      "length": 4,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "piece",
+      "bowRig": null,
+      "bindPose": {
+        "x": 66.566529562982,
+        "y": 688.2281105398458,
+        "rotation": 0,
+        "length": 4,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": {
+        "image": "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Screen-left-Arm.png",
+        "imageVariants": [
+          "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Screen-left-Arm.png"
+        ],
+        "chainTo": null,
+        "width": 1024,
+        "alpha": 1,
+        "layer": 11,
+        "meshCols": 4,
+        "meshRows": 12,
+        "anchorX": 0,
+        "lengthScale": 1,
+        "reverse": false,
+        "segments": false,
+        "rotationOffset": 0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "lineColor": null,
+        "lower": null,
+        "fullSkin": true,
+        "skinBoneIds": [
+          "bone-y8nzuj",
+          "bone-kh6hv0"
+        ],
+        "restPart": {
+          "partId": "piece-psd-2",
+          "x": 66.566529562982,
+          "y": 688.2281105398458,
+          "scale": 0.6849485861182519,
+          "rotation": 0,
+          "parentBoneId": null,
+          "rigidParentType": null,
+          "rigidParentId": null,
+          "anchorX": 0,
+          "anchorY": 1
+        },
+        "scarfEnabled": false,
+        "scarfSplit": 0.52,
+        "scarfRootX": 0.52,
+        "scarfRootY": 0.6,
+        "scarfLength": 0.55,
+        "scarfAngle": 154,
+        "scarfStiffness": 0.06,
+        "scarfDamping": 0.84,
+        "scarfGravity": 420,
+        "scarfWave": 1,
+        "hemEnabled": false,
+        "hemX": 0.5,
+        "hemY": 0.68,
+        "hemLength": 0.75,
+        "hemAngle": 90
+      }
+    },
+    {
+      "id": "piece-psd-3",
+      "name": "Torso",
+      "parentId": null,
+      "parentEndpoint": "end",
+      "x": 66.566529562982,
+      "y": 688.2281105398458,
+      "rotation": 0,
+      "length": 4,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "piece",
+      "bowRig": null,
+      "bindPose": {
+        "x": 66.566529562982,
+        "y": 688.2281105398458,
+        "rotation": 0,
+        "length": 4,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": {
+        "image": "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Torso.png",
+        "imageVariants": [
+          "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Torso.png"
+        ],
+        "chainTo": null,
+        "width": 1024,
+        "alpha": 1,
+        "layer": 12,
+        "meshCols": 4,
+        "meshRows": 12,
+        "anchorX": 0,
+        "lengthScale": 1,
+        "reverse": false,
+        "segments": false,
+        "rotationOffset": 0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "lineColor": null,
+        "lower": null,
+        "fullSkin": true,
+        "skinBoneIds": [
+          "bone-sao9th",
+          "bone-i4o3fy",
+          "bone-qxruoi",
+          "bone-5lbhk2",
+          "bone-z443t6",
+          "bone-irredl"
+        ],
+        "restPart": {
+          "partId": "piece-psd-3",
+          "x": 66.566529562982,
+          "y": 688.2281105398458,
+          "scale": 0.6849485861182519,
+          "rotation": 0,
+          "parentBoneId": null,
+          "rigidParentType": null,
+          "rigidParentId": null,
+          "anchorX": 0,
+          "anchorY": 1
+        },
+        "scarfEnabled": false,
+        "scarfSplit": 0.52,
+        "scarfRootX": 0.52,
+        "scarfRootY": 0.6,
+        "scarfLength": 0.55,
+        "scarfAngle": 154,
+        "scarfStiffness": 0.06,
+        "scarfDamping": 0.84,
+        "scarfGravity": 420,
+        "scarfWave": 1,
+        "hemEnabled": false,
+        "hemX": 0.5,
+        "hemY": 0.68,
+        "hemLength": 0.75,
+        "hemAngle": 90
+      }
+    },
+    {
+      "id": "piece-psd-4",
+      "name": "Face",
+      "parentId": null,
+      "parentEndpoint": "end",
+      "x": 66.566529562982,
+      "y": 688.2281105398458,
+      "rotation": 0,
+      "length": 4,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "piece",
+      "bowRig": null,
+      "bindPose": {
+        "x": 66.566529562982,
+        "y": 688.2281105398458,
+        "rotation": 0,
+        "length": 4,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": {
+        "image": "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Face.png",
+        "imageVariants": [
+          "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Face.png"
+        ],
+        "chainTo": null,
+        "width": 1024,
+        "alpha": 1,
+        "layer": 13,
+        "meshCols": 4,
+        "meshRows": 12,
+        "anchorX": 0,
+        "lengthScale": 1,
+        "reverse": false,
+        "segments": false,
+        "rotationOffset": 0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "lineColor": null,
+        "lower": null,
+        "fullSkin": true,
+        "skinBoneIds": [
+          "bone-ucgvdo"
+        ],
+        "restPart": {
+          "partId": "piece-psd-4",
+          "x": 66.566529562982,
+          "y": 688.2281105398458,
+          "scale": 0.6849485861182519,
+          "rotation": 0,
+          "parentBoneId": null,
+          "rigidParentType": null,
+          "rigidParentId": null,
+          "anchorX": 0,
+          "anchorY": 1
+        },
+        "scarfEnabled": false,
+        "scarfSplit": 0.52,
+        "scarfRootX": 0.52,
+        "scarfRootY": 0.6,
+        "scarfLength": 0.55,
+        "scarfAngle": 154,
+        "scarfStiffness": 0.06,
+        "scarfDamping": 0.84,
+        "scarfGravity": 420,
+        "scarfWave": 1,
+        "hemEnabled": false,
+        "hemX": 0.5,
+        "hemY": 0.68,
+        "hemLength": 0.75,
+        "hemAngle": 90
+      }
+    },
+    {
+      "id": "piece-psd-5",
+      "name": "Screen-left Leg",
+      "parentId": null,
+      "parentEndpoint": "end",
+      "x": 66.566529562982,
+      "y": 688.2281105398458,
+      "rotation": 0,
+      "length": 4,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "piece",
+      "bowRig": null,
+      "bindPose": {
+        "x": 66.566529562982,
+        "y": 688.2281105398458,
+        "rotation": 0,
+        "length": 4,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": {
+        "image": "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Screen-left-Leg.png",
+        "imageVariants": [
+          "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Screen-left-Leg.png"
+        ],
+        "chainTo": null,
+        "width": 1024,
+        "alpha": 1,
+        "layer": 14,
+        "meshCols": 4,
+        "meshRows": 12,
+        "anchorX": 0,
+        "lengthScale": 1,
+        "reverse": false,
+        "segments": false,
+        "rotationOffset": 0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "lineColor": null,
+        "lower": null,
+        "fullSkin": true,
+        "skinBoneIds": [
+          "bone-gphap5",
+          "bone-zwt9vz",
+          "bone-0ry8io"
+        ],
+        "restPart": {
+          "partId": "piece-psd-5",
+          "x": 66.566529562982,
+          "y": 688.2281105398458,
+          "scale": 0.6849485861182519,
+          "rotation": 0,
+          "parentBoneId": null,
+          "rigidParentType": null,
+          "rigidParentId": null,
+          "anchorX": 0,
+          "anchorY": 1
+        },
+        "scarfEnabled": false,
+        "scarfSplit": 0.52,
+        "scarfRootX": 0.52,
+        "scarfRootY": 0.6,
+        "scarfLength": 0.55,
+        "scarfAngle": 154,
+        "scarfStiffness": 0.06,
+        "scarfDamping": 0.84,
+        "scarfGravity": 420,
+        "scarfWave": 1,
+        "hemEnabled": false,
+        "hemX": 0.5,
+        "hemY": 0.68,
+        "hemLength": 0.75,
+        "hemAngle": 90
+      }
+    },
+    {
+      "id": "piece-psd-6",
+      "name": "Screen-right Leg",
+      "parentId": null,
+      "parentEndpoint": "end",
+      "x": 66.566529562982,
+      "y": 688.2281105398458,
+      "rotation": 0,
+      "length": 4,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "piece",
+      "bowRig": null,
+      "bindPose": {
+        "x": 66.566529562982,
+        "y": 688.2281105398458,
+        "rotation": 0,
+        "length": 4,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": {
+        "image": "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Screen-right-Leg.png",
+        "imageVariants": [
+          "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Screen-right-Leg.png"
+        ],
+        "chainTo": null,
+        "width": 1024,
+        "alpha": 1,
+        "layer": 15,
+        "meshCols": 4,
+        "meshRows": 12,
+        "anchorX": 0,
+        "lengthScale": 1,
+        "reverse": false,
+        "segments": false,
+        "rotationOffset": 0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "lineColor": null,
+        "lower": null,
+        "fullSkin": true,
+        "skinBoneIds": [
+          "bone-bke3bb",
+          "bone-m3dtd8",
+          "bone-zh69k9"
+        ],
+        "restPart": {
+          "partId": "piece-psd-6",
+          "x": 66.566529562982,
+          "y": 688.2281105398458,
+          "scale": 0.6849485861182519,
+          "rotation": 0,
+          "parentBoneId": null,
+          "rigidParentType": null,
+          "rigidParentId": null,
+          "anchorX": 0,
+          "anchorY": 1
+        },
+        "scarfEnabled": false,
+        "scarfSplit": 0.52,
+        "scarfRootX": 0.52,
+        "scarfRootY": 0.6,
+        "scarfLength": 0.55,
+        "scarfAngle": 154,
+        "scarfStiffness": 0.06,
+        "scarfDamping": 0.84,
+        "scarfGravity": 420,
+        "scarfWave": 1,
+        "hemEnabled": false,
+        "hemX": 0.5,
+        "hemY": 0.68,
+        "hemLength": 0.75,
+        "hemAngle": 90
+      }
+    },
+    {
+      "id": "piece-psd-7",
+      "name": "Waist Garment",
+      "parentId": null,
+      "parentEndpoint": "end",
+      "x": 66.566529562982,
+      "y": 688.2281105398458,
+      "rotation": 0,
+      "length": 4,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "piece",
+      "bowRig": null,
+      "bindPose": {
+        "x": 66.566529562982,
+        "y": 688.2281105398458,
+        "rotation": 0,
+        "length": 4,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": {
+        "image": "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Waist-Garment.png",
+        "imageVariants": [
+          "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Waist-Garment.png"
+        ],
+        "chainTo": null,
+        "width": 1024,
+        "alpha": 1,
+        "layer": 16,
+        "meshCols": 4,
+        "meshRows": 12,
+        "anchorX": 0,
+        "lengthScale": 1,
+        "reverse": false,
+        "segments": false,
+        "rotationOffset": 0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "lineColor": null,
+        "lower": null,
+        "fullSkin": true,
+        "skinBoneIds": [
+          "bone-z443t6",
+          "bone-irredl"
+        ],
+        "restPart": {
+          "partId": "piece-psd-7",
+          "x": 66.566529562982,
+          "y": 688.2281105398458,
+          "scale": 0.6849485861182519,
+          "rotation": 0,
+          "parentBoneId": null,
+          "rigidParentType": null,
+          "rigidParentId": null,
+          "anchorX": 0,
+          "anchorY": 1
+        },
+        "scarfEnabled": false,
+        "scarfSplit": 0.52,
+        "scarfRootX": 0.52,
+        "scarfRootY": 0.6,
+        "scarfLength": 0.55,
+        "scarfAngle": 154,
+        "scarfStiffness": 0.06,
+        "scarfDamping": 0.84,
+        "scarfGravity": 420,
+        "scarfWave": 1,
+        "hemEnabled": false,
+        "hemX": 0.5,
+        "hemY": 0.68,
+        "hemLength": 0.75,
+        "hemAngle": 90
+      }
+    },
+    {
+      "id": "piece-psd-8",
+      "name": "Front Hair",
+      "parentId": null,
+      "parentEndpoint": "end",
+      "x": 66.566529562982,
+      "y": 688.2281105398458,
+      "rotation": 0,
+      "length": 4,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "piece",
+      "bowRig": null,
+      "bindPose": {
+        "x": 66.566529562982,
+        "y": 688.2281105398458,
+        "rotation": 0,
+        "length": 4,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": {
+        "image": "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Front-Hair.png",
+        "imageVariants": [
+          "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Front-Hair.png"
+        ],
+        "chainTo": null,
+        "width": 1024,
+        "alpha": 1,
+        "layer": 17,
+        "meshCols": 4,
+        "meshRows": 12,
+        "anchorX": 0,
+        "lengthScale": 1,
+        "reverse": false,
+        "segments": false,
+        "rotationOffset": 0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "lineColor": null,
+        "lower": null,
+        "fullSkin": true,
+        "skinBoneIds": [],
+        "restPart": {
+          "partId": "piece-psd-8",
+          "x": 0,
+          "y": 0,
+          "scale": 0.6849485861182519,
+          "rotation": 0,
+          "parentBoneId": null,
+          "rigidParentType": "piece",
+          "rigidParentId": "piece-psd-4",
+          "anchorX": 0,
+          "anchorY": 1
+        },
+        "scarfEnabled": false,
+        "scarfSplit": 0.52,
+        "scarfRootX": 0.52,
+        "scarfRootY": 0.6,
+        "scarfLength": 0.55,
+        "scarfAngle": 154,
+        "scarfStiffness": 0.06,
+        "scarfDamping": 0.84,
+        "scarfGravity": 420,
+        "scarfWave": 1,
+        "hemEnabled": false,
+        "hemX": 0.5,
+        "hemY": 0.68,
+        "hemLength": 0.75,
+        "hemAngle": 90
+      }
+    },
+    {
+      "id": "piece-psd-9",
+      "name": "Screen-right Arm",
+      "parentId": null,
+      "parentEndpoint": "end",
+      "x": 66.566529562982,
+      "y": 688.2281105398458,
+      "rotation": 0,
+      "length": 4,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "piece",
+      "bowRig": null,
+      "bindPose": {
+        "x": 66.566529562982,
+        "y": 688.2281105398458,
+        "rotation": 0,
+        "length": 4,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": {
+        "image": "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Screen-right-Arm.png",
+        "imageVariants": [
+          "leg:psd-imports/original-and-reassembly-separated-parts-1793329234298-c52c2b70/Screen-right-Arm.png"
+        ],
+        "chainTo": null,
+        "width": 1024,
+        "alpha": 1,
+        "layer": 18,
+        "meshCols": 4,
+        "meshRows": 12,
+        "anchorX": 0,
+        "lengthScale": 1,
+        "reverse": false,
+        "segments": false,
+        "rotationOffset": 0,
+        "offsetX": 0,
+        "offsetY": 0,
+        "lineColor": null,
+        "lower": null,
+        "fullSkin": true,
+        "skinBoneIds": [
+          "bone-pfw68c",
+          "bone-djfjhr"
+        ],
+        "restPart": {
+          "partId": "piece-psd-9",
+          "x": 66.566529562982,
+          "y": 688.2281105398458,
+          "scale": 0.6849485861182519,
+          "rotation": 0,
+          "parentBoneId": null,
+          "rigidParentType": null,
+          "rigidParentId": null,
+          "anchorX": 0,
+          "anchorY": 1
+        },
+        "scarfEnabled": false,
+        "scarfSplit": 0.52,
+        "scarfRootX": 0.52,
+        "scarfRootY": 0.6,
+        "scarfLength": 0.55,
+        "scarfAngle": 154,
+        "scarfStiffness": 0.06,
+        "scarfDamping": 0.84,
+        "scarfGravity": 420,
+        "scarfWave": 1,
+        "hemEnabled": false,
+        "hemX": 0.5,
+        "hemY": 0.68,
+        "hemLength": 0.75,
+        "hemAngle": 90
+      }
+    },
+    {
+      "id": "bone-ucgvdo",
+      "name": "bone_9",
+      "parentId": null,
+      "parentEndpoint": "end",
+      "x": 416.92092682279616,
+      "y": 186.5137379242862,
+      "rotation": 89.18154453831137,
+      "length": 108.1133439185871,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 416.92092682279616,
+        "y": 186.5137379242862,
+        "rotation": 89.18154453831137,
+        "length": 108.1133439185871,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-sao9th",
+      "name": "bone_10",
+      "parentId": "bone-ucgvdo",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": -3.6955329963125934,
+      "length": 29.433354447654505,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": -3.6955329963125934,
+        "length": 29.433354447654505,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-i4o3fy",
+      "name": "bone_11",
+      "parentId": "bone-sao9th",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": 78.98987746124698,
+      "length": 28.850255416651994,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": 78.98987746124698,
+        "length": 28.850255416651994,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-qxruoi",
+      "name": "bone_12",
+      "parentId": "bone-sao9th",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": -66.12701736630412,
+      "length": 30.282039456377756,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": -66.12701736630412,
+        "length": 30.282039456377756,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-5lbhk2",
+      "name": "bone_13",
+      "parentId": "bone-sao9th",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": 10.224581595500865,
+      "length": 69.84095183788068,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": 10.224581595500865,
+        "length": 69.84095183788068,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-z443t6",
+      "name": "bone_14",
+      "parentId": "bone-5lbhk2",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": -84.7070522857501,
+      "length": 28.31835980151823,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": -84.7070522857501,
+        "length": 28.31835980151823,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-irredl",
+      "name": "bone_15",
+      "parentId": "bone-5lbhk2",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": 64.75275192437195,
+      "length": 25.399231920591312,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": 64.75275192437195,
+        "length": 25.399231920591312,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-gphap5",
+      "name": "bone_16",
+      "parentId": "bone-irredl",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": -67.3784185719206,
+      "length": 96.12826835206724,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": -67.3784185719206,
+        "length": 96.12826835206724,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-zwt9vz",
+      "name": "bone_17",
+      "parentId": "bone-gphap5",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": -4.025269864592843,
+      "length": 61.57766838372068,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": -4.025269864592843,
+        "length": 61.57766838372068,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-0ry8io",
+      "name": "bone_18",
+      "parentId": "bone-zwt9vz",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": 48.953130878825306,
+      "length": 24.13906302506774,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": 48.953130878825306,
+        "length": 24.13906302506774,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-bke3bb",
+      "name": "bone_19",
+      "parentId": "bone-z443t6",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": 75.72458306931837,
+      "length": 105.19693915833024,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": 75.72458306931837,
+        "length": 105.19693915833024,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-m3dtd8",
+      "name": "bone_20",
+      "parentId": "bone-bke3bb",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": -2.168455952073458,
+      "length": 56.7743781057752,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": -2.168455952073458,
+        "length": 56.7743781057752,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-zh69k9",
+      "name": "bone_21",
+      "parentId": "bone-m3dtd8",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": -2.3248339874197654,
+      "length": 19.919323515979453,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": -2.3248339874197654,
+        "length": 19.919323515979453,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-pfw68c",
+      "name": "bone_22",
+      "parentId": "bone-qxruoi",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": 49.657301811401794,
+      "length": 50.31823398893449,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": 49.657301811401794,
+        "length": 50.31823398893449,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-djfjhr",
+      "name": "bone_23",
+      "parentId": "bone-pfw68c",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": -5.581347164174446,
+      "length": 58.174696416441215,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": -5.581347164174446,
+        "length": 58.174696416441215,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-y8nzuj",
+      "name": "bone_24",
+      "parentId": "bone-i4o3fy",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": -48.89443012492532,
+      "length": 41.725391620014555,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": -48.89443012492532,
+        "length": 41.725391620014555,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    },
+    {
+      "id": "bone-kh6hv0",
+      "name": "bone_25",
+      "parentId": "bone-y8nzuj",
+      "parentEndpoint": "end",
+      "x": 0,
+      "y": 0,
+      "rotation": 3.6377878121641487,
+      "length": 60.646986441346804,
+      "scaleX": 1,
+      "scaleY": 1,
+      "color": "#8bd17c",
+      "visible": true,
+      "lockedTransform": false,
+      "role": "",
+      "bowRig": null,
+      "bindPose": {
+        "x": 0,
+        "y": 0,
+        "rotation": 3.6377878121641487,
+        "length": 60.646986441346804,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "attachment": null
+    }
+  ],
+  "timelines": {
+    "piece-psd-1": [],
+    "piece-psd-2": [],
+    "piece-psd-3": [],
+    "piece-psd-4": [],
+    "piece-psd-5": [],
+    "piece-psd-6": [],
+    "piece-psd-7": [],
+    "piece-psd-8": [],
+    "piece-psd-9": [],
+    "bone-ucgvdo": [
+      {
+        "frame": 0,
+        "x": 416.92092682279616,
+        "y": 186.5137379242862,
+        "rotation": 89.18154453831137,
+        "length": 108.1133439185871,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 416.92092682279605,
+        "y": 186.5137379242862,
+        "rotation": 89.18154453831131,
+        "length": 108.1133439185871,
+        "scaleX": 1.0000000000000004,
+        "scaleY": 1.0000000000000004,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 416.92092682279605,
+        "y": 186.5137379242862,
+        "rotation": 89.18154453831131,
+        "length": 108.1133439185871,
+        "scaleX": 1.0000000000000004,
+        "scaleY": 1.0000000000000004,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 416.92092682279605,
+        "y": 186.5137379242862,
+        "rotation": 89.18154453831131,
+        "length": 108.1133439185871,
+        "scaleX": 1.0000000000000004,
+        "scaleY": 1.0000000000000004,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 417.87671968944034,
+        "y": 186.5137379242862,
+        "rotation": 89.17178222717877,
+        "length": 108.1133439185871,
+        "scaleX": 0.9882136758339689,
+        "scaleY": 0.9882136758339689,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 419.469707800514,
+        "y": 185.23934743542722,
+        "rotation": 89.85693443183442,
+        "length": 108.1133439185871,
+        "scaleX": 0.9999010919071853,
+        "scaleY": 0.9999010919071853,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 420.7440982893731,
+        "y": 185.23934743542722,
+        "rotation": 90.19581018996224,
+        "length": 108.1133439185871,
+        "scaleX": 0.9940100090096856,
+        "scaleY": 0.9940100090096856,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 420.7440982893731,
+        "y": 184.60215219099769,
+        "rotation": 89.85693443183452,
+        "length": 108.1133439185871,
+        "scaleX": 0.999901091907185,
+        "scaleY": 0.999901091907185,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 422.38260034647743,
+        "y": 183.78290116244546,
+        "rotation": 90.72410567824942,
+        "length": 108.1133439185871,
+        "scaleX": 1.0016619007807186,
+        "scaleY": 1.0016619007807186,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 422.38260034647743,
+        "y": 183.78290116244546,
+        "rotation": 90.72410567824942,
+        "length": 108.1133439185871,
+        "scaleX": 1.0016619007807186,
+        "scaleY": 1.0016619007807186,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 418.83251255608457,
+        "y": 185.23934743542722,
+        "rotation": 89.51922278367196,
+        "length": 108.1133439185871,
+        "scaleX": 0.9999331779009434,
+        "scaleY": 0.9999331779009434,
+        "visible": true
+      }
+    ],
+    "bone-sao9th": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.6955329963125934,
+        "length": 29.433354447654505,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.695532996312423,
+        "length": 29.433354447654505,
+        "scaleX": 0.9999999999999973,
+        "scaleY": 0.9999999999999973,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.695532996312423,
+        "length": 29.433354447654505,
+        "scaleX": 0.9999999999999973,
+        "scaleY": 0.9999999999999973,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.695532996312423,
+        "length": 29.433354447654505,
+        "scaleX": 0.9999999999999973,
+        "scaleY": 0.9999999999999973,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.6857706851798753,
+        "length": 29.433354447654505,
+        "scaleX": 1.011926898457545,
+        "scaleY": 1.011926898457545,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": -4.470697213658227,
+        "length": 29.433354447654505,
+        "scaleX": 0.978516670891151,
+        "scaleY": 0.978516670891151,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": -4.709798647963353,
+        "length": 29.433354447654505,
+        "scaleX": 1.006026087198337,
+        "scaleY": 1.006026087198337,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.2050183091199216,
+        "length": 29.433354447654505,
+        "scaleX": 0.9770134807705096,
+        "scaleY": 0.9770134807705096,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": -5.238094136250524,
+        "length": 29.433354447654505,
+        "scaleX": 0.9983408565510743,
+        "scaleY": 0.9983408565510743,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": -5.238094136250524,
+        "length": 29.433354447654505,
+        "scaleX": 0.9983408565510743,
+        "scaleY": 0.9983408565510743,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": -4.0332112416727455,
+        "length": 29.433354447654505,
+        "scaleX": 1.0000668265645454,
+        "scaleY": 1.0000668265645454,
+        "visible": true
+      }
+    ],
+    "bone-i4o3fy": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 78.98987746124698,
+        "length": 28.850255416651994,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": 78.989877461247,
+        "length": 28.850255416651994,
+        "scaleX": 1.0000000000000016,
+        "scaleY": 1.0000000000000016,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": 78.989877461247,
+        "length": 28.850255416651994,
+        "scaleX": 1.0000000000000016,
+        "scaleY": 1.0000000000000016,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": 78.989877461247,
+        "length": 28.850255416651994,
+        "scaleX": 1.0000000000000016,
+        "scaleY": 1.0000000000000016,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": 79.48218556739107,
+        "length": 28.850255416651994,
+        "scaleX": 1.0319589049714133,
+        "scaleY": 1.0319589049714133,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": 79.0896517850697,
+        "length": 28.850255416651994,
+        "scaleX": 1.0220560851209477,
+        "scaleY": 1.0220560851209477,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": 78.989877461247,
+        "length": 28.850255416651994,
+        "scaleX": 1.0000000000000016,
+        "scaleY": 1.0000000000000016,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": 77.4779225386464,
+        "length": 28.850255416651994,
+        "scaleX": 1.001863479442925,
+        "scaleY": 1.001863479442925,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": 78.989877461247,
+        "length": 28.850255416651994,
+        "scaleX": 1.0000000000000016,
+        "scaleY": 1.0000000000000016,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": 78.989877461247,
+        "length": 28.850255416651994,
+        "scaleX": 1.0000000000000016,
+        "scaleY": 1.0000000000000016,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": 80.21622568461574,
+        "length": 28.850255416651994,
+        "scaleX": 0.9943164898028839,
+        "scaleY": 0.9943164898028839,
+        "visible": true
+      }
+    ],
+    "bone-qxruoi": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": -66.12701736630412,
+        "length": 30.282039456377756,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": -66.12701736630423,
+        "length": 30.282039456377756,
+        "scaleX": 1.0000000000000022,
+        "scaleY": 1.0000000000000022,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": -66.12701736630423,
+        "length": 30.282039456377756,
+        "scaleX": 1.0000000000000022,
+        "scaleY": 1.0000000000000022,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": -67.85071718303946,
+        "length": 30.282039456377756,
+        "scaleX": 0.9899852630750913,
+        "scaleY": 0.9899852630750913,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": -66.32487548760156,
+        "length": 30.282039456377756,
+        "scaleX": 1.00993217478319,
+        "scaleY": 1.00993217478319,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": -67.54444559687204,
+        "length": 30.282039456377756,
+        "scaleX": 1.0355803297991375,
+        "scaleY": 1.0355803297991375,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": -68.21233296897819,
+        "length": 30.282039456377756,
+        "scaleX": 1.0100585130123187,
+        "scaleY": 1.0100585130123187,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": -71.16619398863861,
+        "length": 30.282039456377756,
+        "scaleX": 1.0691849981774886,
+        "scaleY": 1.0691849981774886,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": -68.43286293002234,
+        "length": 30.282039456377756,
+        "scaleX": 0.9868487868112786,
+        "scaleY": 0.9868487868112786,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": -69.1905852381895,
+        "length": 30.282039456377756,
+        "scaleX": 0.9939087563234449,
+        "scaleY": 0.9939087563234449,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": -69.3590520394713,
+        "length": 30.282039456377756,
+        "scaleX": 1.0040114525427137,
+        "scaleY": 1.0040114525427137,
+        "visible": true
+      }
+    ],
+    "bone-5lbhk2": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 10.224581595500865,
+        "length": 69.84095183788068,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": 10.224581595500709,
+        "length": 69.84095183788068,
+        "scaleX": 1.0000000000000022,
+        "scaleY": 1.0000000000000022,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": 10.224581595500709,
+        "length": 69.84095183788068,
+        "scaleX": 1.0000000000000022,
+        "scaleY": 1.0000000000000022,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": 9.44334880566899,
+        "length": 69.84095183788068,
+        "scaleX": 0.9987311022787532,
+        "scaleY": 0.9987311022787532,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": 9.866818247087267,
+        "length": 69.84095183788068,
+        "scaleX": 1.0177224093240758,
+        "scaleY": 1.0177224093240758,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": 10.2473824113965,
+        "length": 69.84095183788068,
+        "scaleX": 1.0359747265976873,
+        "scaleY": 1.0359747265976873,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": 10.404105574278503,
+        "length": 69.84095183788068,
+        "scaleX": 1.0140762507832037,
+        "scaleY": 1.0140762507832037,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": 8.167508951513142,
+        "length": 69.84095183788068,
+        "scaleX": 1.0455930031409435,
+        "scaleY": 1.0455930031409435,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": 9.866818247087068,
+        "length": 69.84095183788068,
+        "scaleX": 1.017722409324074,
+        "scaleY": 1.017722409324074,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": 9.866818247087068,
+        "length": 69.84095183788068,
+        "scaleX": 1.017722409324074,
+        "scaleY": 1.017722409324074,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": 10.122407846980337,
+        "length": 69.84095183788068,
+        "scaleX": 1.018158100126251,
+        "scaleY": 1.018158100126251,
+        "visible": true
+      }
+    ],
+    "bone-z443t6": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": -84.7070522857501,
+        "length": 28.31835980151823,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": -84.70705228575005,
+        "length": 28.31835980151823,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": -84.70705228575005,
+        "length": 28.31835980151823,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": -83.92581949591836,
+        "length": 28.31835980151823,
+        "scaleX": 1.0012705098683277,
+        "scaleY": 1.0012705098683277,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": -84.47098131361018,
+        "length": 28.31835980151823,
+        "scaleX": 0.993439862901153,
+        "scaleY": 0.993439862901153,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": -86.93234470774698,
+        "length": 28.31835980151823,
+        "scaleX": 1.02461754820062,
+        "scaleY": 1.02461754820062,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": -87.4617628868003,
+        "length": 28.31835980151823,
+        "scaleX": 1.0570669325456863,
+        "scaleY": 1.0570669325456863,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": -86.56376591336601,
+        "length": 28.31835980151823,
+        "scaleX": 1.0712238639270293,
+        "scaleY": 1.0712238639270293,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": -86.33055972680654,
+        "length": 28.31835980151823,
+        "scaleX": 1.0549568014637671,
+        "scaleY": 1.0549568014637671,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": -86.33055972680654,
+        "length": 28.31835980151823,
+        "scaleX": 1.0549568014637671,
+        "scaleY": 1.0549568014637671,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": -89.04136520270409,
+        "length": 28.31835980151823,
+        "scaleX": 1.0594598207151413,
+        "scaleY": 1.0594598207151413,
+        "visible": true
+      }
+    ],
+    "bone-irredl": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 64.75275192437195,
+        "length": 25.399231920591312,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": 64.75275192437199,
+        "length": 25.399231920591312,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": 64.75275192437199,
+        "length": 25.399231920591312,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": 68.22339836913372,
+        "length": 25.399231920591312,
+        "scaleX": 1.0253090809946908,
+        "scaleY": 1.0253090809946908,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": 67.38334947131189,
+        "length": 25.399231920591312,
+        "scaleX": 0.9826098219456719,
+        "scaleY": 0.9826098219456719,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": 65.50986463747292,
+        "length": 25.399231920591312,
+        "scaleX": 0.9824955685825888,
+        "scaleY": 0.9824955685825888,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": 65.4838622134418,
+        "length": 25.399231920591312,
+        "scaleX": 0.9937655157244851,
+        "scaleY": 0.9937655157244851,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": 67.91675418617045,
+        "length": 25.399231920591312,
+        "scaleX": 0.9790168603674394,
+        "scaleY": 0.9790168603674394,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": 66.69962713826875,
+        "length": 25.399231920591312,
+        "scaleX": 0.9863378109888237,
+        "scaleY": 0.9863378109888237,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": 66.69962713826875,
+        "length": 25.399231920591312,
+        "scaleX": 0.9863378109888237,
+        "scaleY": 0.9863378109888237,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": 67.60831046456012,
+        "length": 25.399231920591312,
+        "scaleX": 0.966802294674645,
+        "scaleY": 0.966802294674645,
+        "visible": true
+      }
+    ],
+    "bone-gphap5": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": -67.3784185719206,
+        "length": 96.12826835206724,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": -67.37841857192056,
+        "length": 96.12826835206724,
+        "scaleX": 0.9999999999999994,
+        "scaleY": 0.9999999999999994,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": -67.37841857192056,
+        "length": 96.12826835206724,
+        "scaleX": 0.9999999999999994,
+        "scaleY": 0.9999999999999994,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": -70.09818909536885,
+        "length": 96.12826835206724,
+        "scaleX": 0.9862506505409635,
+        "scaleY": 0.9862506505409635,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": -69.11863945728938,
+        "length": 96.12826835206724,
+        "scaleX": 1.0104829425957784,
+        "scaleY": 1.0104829425957784,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": -68.09890139451134,
+        "length": 96.12826835206724,
+        "scaleX": 1.0174346732115627,
+        "scaleY": 1.0174346732115627,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": -68.51657797036937,
+        "length": 96.12826835206724,
+        "scaleX": 1.005272708281416,
+        "scaleY": 1.005272708281416,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": -69.33963138033424,
+        "length": 96.12826835206724,
+        "scaleX": 1.0202042578592214,
+        "scaleY": 1.0202042578592214,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": -68.65590904729076,
+        "length": 96.12826835206724,
+        "scaleX": 1.0163482662783505,
+        "scaleY": 1.0163482662783505,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": -69.13391389501426,
+        "length": 96.12826835206724,
+        "scaleX": 1.0158806153917561,
+        "scaleY": 1.0158806153917561,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": -70.17214698100541,
+        "length": 96.12826835206724,
+        "scaleX": 1.029339581609197,
+        "scaleY": 1.029339581609197,
+        "visible": true
+      }
+    ],
+    "bone-zwt9vz": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": -4.025269864592843,
+        "length": 61.57766838372068,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": -4.025269864592929,
+        "length": 61.57766838372068,
+        "scaleX": 1.0000000000000016,
+        "scaleY": 1.0000000000000016,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": -4.025269864592929,
+        "length": 61.57766838372068,
+        "scaleX": 1.0000000000000016,
+        "scaleY": 1.0000000000000016,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.994912996074646,
+        "length": 61.57766838372068,
+        "scaleX": 0.9901689846003432,
+        "scaleY": 0.9901689846003432,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": -4.557883177750568,
+        "length": 61.57766838372068,
+        "scaleX": 0.9896020239518863,
+        "scaleY": 0.9896020239518863,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.7990784994408813,
+        "length": 61.57766838372068,
+        "scaleX": 0.9868108768463347,
+        "scaleY": 0.9868108768463347,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.3154282268586996,
+        "length": 61.57766838372068,
+        "scaleX": 0.9870121771705391,
+        "scaleY": 0.9870121771705391,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.558135007474476,
+        "length": 61.57766838372068,
+        "scaleX": 0.980145241758648,
+        "scaleY": 0.980145241758648,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.4475254131629782,
+        "length": 61.57766838372068,
+        "scaleX": 0.9800406939556026,
+        "scaleY": 0.9800406939556026,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.2071711915294117,
+        "length": 61.57766838372068,
+        "scaleX": 0.9805670352184588,
+        "scaleY": 0.9805670352184588,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.7990784994408813,
+        "length": 61.57766838372068,
+        "scaleX": 0.9868108768463347,
+        "scaleY": 0.9868108768463347,
+        "visible": true
+      }
+    ],
+    "bone-0ry8io": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 48.953130878825306,
+        "length": 24.13906302506774,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": 48.95313087882566,
+        "length": 24.13906302506774,
+        "scaleX": 0.9999999999999974,
+        "scaleY": 0.9999999999999974,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": 48.95313087882566,
+        "length": 24.13906302506774,
+        "scaleX": 0.9999999999999974,
+        "scaleY": 0.9999999999999974,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": 48.95313087882566,
+        "length": 24.13906302506774,
+        "scaleX": 0.9999999999999974,
+        "scaleY": 0.9999999999999974,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": 48.95313087882566,
+        "length": 24.13906302506774,
+        "scaleX": 0.9999999999999974,
+        "scaleY": 0.9999999999999974,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": 44.54556302133679,
+        "length": 24.13906302506774,
+        "scaleX": 0.942746231338797,
+        "scaleY": 0.942746231338797,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": 44.24909426193905,
+        "length": 24.13906302506774,
+        "scaleX": 0.9427127088139338,
+        "scaleY": 0.9427127088139338,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": 43.9526545218407,
+        "length": 24.13906302506774,
+        "scaleX": 0.9426539531801962,
+        "scaleY": 0.9426539531801962,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": 46.50049141306104,
+        "length": 24.13906302506774,
+        "scaleX": 0.9710608297922659,
+        "scaleY": 0.9710608297922659,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": 45.73814203915097,
+        "length": 24.13906302506774,
+        "scaleX": 0.9709863697790295,
+        "scaleY": 0.9709863697790295,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": 47.76728313109038,
+        "length": 24.13906302506774,
+        "scaleX": 1.0001255121994033,
+        "scaleY": 1.0001255121994033,
+        "visible": true
+      }
+    ],
+    "bone-bke3bb": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 75.72458306931837,
+        "length": 105.19693915833024,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": 75.72458306931841,
+        "length": 105.19693915833024,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": 75.72458306931841,
+        "length": 105.19693915833024,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": 76.24456488699171,
+        "length": 105.19693915833024,
+        "scaleX": 0.9995226016695627,
+        "scaleY": 0.9995226016695627,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": 76.49019542633528,
+        "length": 105.19693915833024,
+        "scaleX": 0.9890859073687751,
+        "scaleY": 0.9890859073687751,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": 77.98798497109149,
+        "length": 105.19693915833024,
+        "scaleX": 0.9804248452051888,
+        "scaleY": 0.9804248452051888,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": 78.94186962843129,
+        "length": 105.19693915833024,
+        "scaleX": 0.9493133877960336,
+        "scaleY": 0.9493133877960336,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": 80.39708904430923,
+        "length": 105.19693915833024,
+        "scaleX": 0.9245414463910211,
+        "scaleY": 0.9245414463910211,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": 79.2875692320355,
+        "length": 105.19693915833024,
+        "scaleX": 0.9423924308247507,
+        "scaleY": 0.9423924308247507,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": 79.2875692320355,
+        "length": 105.19693915833024,
+        "scaleX": 0.9423924308247507,
+        "scaleY": 0.9423924308247507,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": 81.71989825739865,
+        "length": 105.19693915833024,
+        "scaleX": 0.9433468143185821,
+        "scaleY": 0.9433468143185821,
+        "visible": true
+      }
+    ],
+    "bone-m3dtd8": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.168455952073458,
+        "length": 56.7743781057752,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.1684559520735007,
+        "length": 56.7743781057752,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.1684559520735007,
+        "length": 56.7743781057752,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.68843776974677,
+        "length": 56.7743781057752,
+        "scaleX": 1.0004776263484567,
+        "scaleY": 1.0004776263484567,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.403321966278398,
+        "length": 56.7743781057752,
+        "scaleX": 0.9982377361595913,
+        "scaleY": 0.9982377361595913,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": -0.6631437508825968,
+        "length": 56.7743781057752,
+        "scaleX": 0.9800182698404099,
+        "scaleY": 0.9800182698404099,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": -1.0225585500504621,
+        "length": 56.7743781057752,
+        "scaleX": 0.9802560955988534,
+        "scaleY": 0.9802560955988534,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.086094380668584,
+        "length": 56.7743781057752,
+        "scaleX": 0.9965065464111448,
+        "scaleY": 0.9965065464111448,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.743185469812545,
+        "length": 56.7743781057752,
+        "scaleX": 0.9963484376225377,
+        "scaleY": 0.9963484376225377,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.743185469812545,
+        "length": 56.7743781057752,
+        "scaleX": 0.9963484376225377,
+        "scaleY": 0.9963484376225377,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 1.6699027268033002e-15,
+        "y": -5.5836084129112716e-14,
+        "rotation": -3.669439756863241,
+        "length": 56.7743781057752,
+        "scaleX": 0.9815454484877899,
+        "scaleY": 0.9815454484877899,
+        "visible": true
+      }
+    ],
+    "bone-zh69k9": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.3248339874197654,
+        "length": 19.919323515979453,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.324833987419609,
+        "length": 19.919323515979453,
+        "scaleX": 0.9999999999999998,
+        "scaleY": 0.9999999999999998,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.324833987419609,
+        "length": 19.919323515979453,
+        "scaleX": 0.9999999999999998,
+        "scaleY": 0.9999999999999998,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.324833987419609,
+        "length": 19.919323515979453,
+        "scaleX": 0.9999999999999999,
+        "scaleY": 0.9999999999999999,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.7338879539580034,
+        "length": 19.919323515979453,
+        "scaleX": 1.001753993995531,
+        "scaleY": 1.001753993995531,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.7912821604595877,
+        "length": 19.919323515979453,
+        "scaleX": 1.0021097734518636,
+        "scaleY": 1.0021097734518636,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": -5.018806047367448,
+        "length": 19.919323515979453,
+        "scaleX": 1.0047767103067553,
+        "scaleY": 1.0047767103067553,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.3318198429275157,
+        "length": 19.919323515979453,
+        "scaleX": 0.991957242811713,
+        "scaleY": 0.991957242811713,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.3318198429275157,
+        "length": 19.919323515979453,
+        "scaleX": 0.991957242811713,
+        "scaleY": 0.991957242811713,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.3318198429275157,
+        "length": 19.919323515979453,
+        "scaleX": 0.991957242811713,
+        "scaleY": 0.991957242811713,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.3826787052360316,
+        "length": 19.919323515979453,
+        "scaleX": 1.0011945746137008,
+        "scaleY": 1.0011945746137008,
+        "visible": true
+      }
+    ],
+    "bone-pfw68c": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 49.657301811401794,
+        "length": 50.31823398893449,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": 49.65730181140172,
+        "length": 50.31823398893449,
+        "scaleX": 1.0000000000000004,
+        "scaleY": 1.0000000000000004,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": 48.64811604979798,
+        "length": 50.31823398893449,
+        "scaleX": 1.006958336121667,
+        "scaleY": 1.006958336121667,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": 49.376785593313386,
+        "length": 50.31823398893449,
+        "scaleX": 1.0244846722450962,
+        "scaleY": 1.0244846722450962,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": 48.91110413896095,
+        "length": 50.31823398893449,
+        "scaleX": 0.983081883495609,
+        "scaleY": 0.983081883495609,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": 48.59839683152725,
+        "length": 50.31823398893449,
+        "scaleX": 0.9780172287083451,
+        "scaleY": 0.9780172287083451,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": 49.983312127903346,
+        "length": 50.31823398893449,
+        "scaleX": 0.9819250741616327,
+        "scaleY": 0.9819250741616327,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": 50.807277380955185,
+        "length": 50.31823398893449,
+        "scaleX": 0.9431819581332793,
+        "scaleY": 0.9431819581332793,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": 46.76889606240728,
+        "length": 50.31823398893449,
+        "scaleX": 0.9970678171664406,
+        "scaleY": 0.9970678171664406,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": 48.01868931971903,
+        "length": 50.31823398893449,
+        "scaleX": 0.9929286593776857,
+        "scaleY": 0.9929286593776857,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": 50.458703816063746,
+        "length": 50.31823398893449,
+        "scaleX": 0.9927833116638531,
+        "scaleY": 0.9927833116638531,
+        "visible": true
+      }
+    ],
+    "bone-djfjhr": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": -5.581347164174446,
+        "length": 58.174696416441215,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": -5.581347164174353,
+        "length": 58.174696416441215,
+        "scaleX": 1.0000000000000004,
+        "scaleY": 1.0000000000000004,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.724019814990953,
+        "length": 58.174696416441215,
+        "scaleX": 0.9859009514410908,
+        "scaleY": 0.9859009514410908,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": -4.00438757997658,
+        "length": 58.174696416441215,
+        "scaleX": 0.9715127204491689,
+        "scaleY": 0.9715127204491689,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": -5.643054207165974,
+        "length": 58.174696416441215,
+        "scaleX": 1.0038361184779576,
+        "scaleY": 1.0038361184779576,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.0052396299093758,
+        "length": 58.174696416441215,
+        "scaleX": 1.0091237562413633,
+        "scaleY": 1.0091237562413633,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": -4.562340802965409,
+        "length": 58.174696416441215,
+        "scaleX": 0.9829480765795047,
+        "scaleY": 0.9829480765795047,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": -5.419928252568532,
+        "length": 58.174696416441215,
+        "scaleX": 1.0011495395128247,
+        "scaleY": 1.0011495395128247,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": -2.563306435231077,
+        "length": 58.174696416441215,
+        "scaleX": 1.0113464364942706,
+        "scaleY": 1.0113464364942706,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": -3.0553773843756673,
+        "length": 58.174696416441215,
+        "scaleX": 1.008348591012518,
+        "scaleY": 1.008348591012518,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": -5.34233282571936,
+        "length": 58.174696416441215,
+        "scaleX": 0.9913330874064946,
+        "scaleY": 0.9913330874064946,
+        "visible": true
+      }
+    ],
+    "bone-y8nzuj": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": -48.89443012492532,
+        "length": 41.725391620014555,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": -48.89443012492562,
+        "length": 41.725391620014555,
+        "scaleX": 1.0000000000000024,
+        "scaleY": 1.0000000000000024,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": -48.89443012492562,
+        "length": 41.725391620014555,
+        "scaleX": 1.0000000000000024,
+        "scaleY": 1.0000000000000024,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": -48.0602777041064,
+        "length": 41.725391620014555,
+        "scaleX": 0.9705867894085369,
+        "scaleY": 0.9705867894085369,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": -49.0036591973835,
+        "length": 41.725391620014555,
+        "scaleX": 0.9557046053066223,
+        "scaleY": 0.9557046053066223,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": -46.73418738689327,
+        "length": 41.725391620014555,
+        "scaleX": 0.9932326183425255,
+        "scaleY": 0.9932326183425255,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": -45.320967674633565,
+        "length": 41.725391620014555,
+        "scaleX": 0.9803656078418673,
+        "scaleY": 0.9803656078418673,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": -43.753532293450434,
+        "length": 41.725391620014555,
+        "scaleX": 0.9958651323348358,
+        "scaleY": 0.9958651323348358,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": -42.102181108503885,
+        "length": 41.725391620014555,
+        "scaleX": 0.9775540864586331,
+        "scaleY": 0.9775540864586331,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": -43.6394295779194,
+        "length": 41.725391620014555,
+        "scaleX": 0.9615465900044802,
+        "scaleY": 0.9615465900044802,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": -47.33264923367362,
+        "length": 41.725391620014555,
+        "scaleX": 0.9785790782449608,
+        "scaleY": 0.9785790782449608,
+        "visible": true
+      }
+    ],
+    "bone-kh6hv0": [
+      {
+        "frame": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 3.6377878121641487,
+        "length": 60.646986441346804,
+        "scaleX": 1,
+        "scaleY": 1,
+        "visible": true
+      },
+      {
+        "frame": 1,
+        "x": 0,
+        "y": 0,
+        "rotation": 3.637787812164362,
+        "length": 60.646986441346804,
+        "scaleX": 0.9999999999999989,
+        "scaleY": 0.9999999999999989,
+        "visible": true
+      },
+      {
+        "frame": 2,
+        "x": 0,
+        "y": 0,
+        "rotation": 3.637787812164362,
+        "length": 60.646986441346804,
+        "scaleX": 0.9999999999999989,
+        "scaleY": 0.9999999999999989,
+        "visible": true
+      },
+      {
+        "frame": 4,
+        "x": 0,
+        "y": 0,
+        "rotation": 3.84365655554636,
+        "length": 60.646986441346804,
+        "scaleX": 1.0303027293653655,
+        "scaleY": 1.0303027293653655,
+        "visible": true
+      },
+      {
+        "frame": 5,
+        "x": 0,
+        "y": 0,
+        "rotation": 4.751169208417636,
+        "length": 60.646986441346804,
+        "scaleX": 1.010742906602603,
+        "scaleY": 1.010742906602603,
+        "visible": true
+      },
+      {
+        "frame": 7,
+        "x": 0,
+        "y": 0,
+        "rotation": 3.4903847058151882,
+        "length": 60.646986441346804,
+        "scaleX": 1.0090791345430403,
+        "scaleY": 1.0090791345430403,
+        "visible": true
+      },
+      {
+        "frame": 8,
+        "x": 0,
+        "y": 0,
+        "rotation": 2.7457993840258297,
+        "length": 60.646986441346804,
+        "scaleX": 1.0233676034906283,
+        "scaleY": 1.0233676034906283,
+        "visible": true
+      },
+      {
+        "frame": 10,
+        "x": 0,
+        "y": 0,
+        "rotation": 2.1700279980449437,
+        "length": 60.646986441346804,
+        "scaleX": 1.0110877132787641,
+        "scaleY": 1.0110877132787641,
+        "visible": true
+      },
+      {
+        "frame": 12,
+        "x": 0,
+        "y": 0,
+        "rotation": -1.1889533060730315,
+        "length": 60.646986441346804,
+        "scaleX": 1.0059054495258977,
+        "scaleY": 1.0059054495258977,
+        "visible": true
+      },
+      {
+        "frame": 16,
+        "x": 0,
+        "y": 0,
+        "rotation": 1.3841826232082752,
+        "length": 60.646986441346804,
+        "scaleX": 1.0341362084746792,
+        "scaleY": 1.0341362084746792,
+        "visible": true
+      },
+      {
+        "frame": 19,
+        "x": 0,
+        "y": 0,
+        "rotation": 2.8624983292265256,
+        "length": 60.646986441346804,
+        "scaleX": 1.0300436553584988,
+        "scaleY": 1.0300436553584988,
+        "visible": true
+      }
+    ]
+  },
+  "arrowVisibilityTracks": {},
+  "arrowParentTracks": {},
+  "slashFxVisibilityTracks": {},
+  "slashFxParentTracks": {},
+  "slashFxActionHiddenMap": {},
+  "selectedActionId": "action-psd-idle",
+  "actions": [
+    {
+      "id": "action-psd-idle",
+      "name": "idle",
+      "duration": 20,
+      "timelines": {
+        "piece-psd-1": [],
+        "piece-psd-2": [],
+        "piece-psd-3": [],
+        "piece-psd-4": [],
+        "piece-psd-5": [],
+        "piece-psd-6": [],
+        "piece-psd-7": [],
+        "piece-psd-8": [],
+        "piece-psd-9": [],
+        "bone-ucgvdo": [
+          {
+            "frame": 0,
+            "x": 416.92092682279616,
+            "y": 186.5137379242862,
+            "rotation": 89.18154453831137,
+            "length": 108.1133439185871,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 416.92092682279605,
+            "y": 186.5137379242862,
+            "rotation": 89.18154453831131,
+            "length": 108.1133439185871,
+            "scaleX": 1.0000000000000004,
+            "scaleY": 1.0000000000000004,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 416.92092682279605,
+            "y": 186.5137379242862,
+            "rotation": 89.18154453831131,
+            "length": 108.1133439185871,
+            "scaleX": 1.0000000000000004,
+            "scaleY": 1.0000000000000004,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 416.92092682279605,
+            "y": 186.5137379242862,
+            "rotation": 89.18154453831131,
+            "length": 108.1133439185871,
+            "scaleX": 1.0000000000000004,
+            "scaleY": 1.0000000000000004,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 417.87671968944034,
+            "y": 186.5137379242862,
+            "rotation": 89.17178222717877,
+            "length": 108.1133439185871,
+            "scaleX": 0.9882136758339689,
+            "scaleY": 0.9882136758339689,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 419.469707800514,
+            "y": 185.23934743542722,
+            "rotation": 89.85693443183442,
+            "length": 108.1133439185871,
+            "scaleX": 0.9999010919071853,
+            "scaleY": 0.9999010919071853,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 420.7440982893731,
+            "y": 185.23934743542722,
+            "rotation": 90.19581018996224,
+            "length": 108.1133439185871,
+            "scaleX": 0.9940100090096856,
+            "scaleY": 0.9940100090096856,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 420.7440982893731,
+            "y": 184.60215219099769,
+            "rotation": 89.85693443183452,
+            "length": 108.1133439185871,
+            "scaleX": 0.999901091907185,
+            "scaleY": 0.999901091907185,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 422.38260034647743,
+            "y": 183.78290116244546,
+            "rotation": 90.72410567824942,
+            "length": 108.1133439185871,
+            "scaleX": 1.0016619007807186,
+            "scaleY": 1.0016619007807186,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 422.38260034647743,
+            "y": 183.78290116244546,
+            "rotation": 90.72410567824942,
+            "length": 108.1133439185871,
+            "scaleX": 1.0016619007807186,
+            "scaleY": 1.0016619007807186,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 418.83251255608457,
+            "y": 185.23934743542722,
+            "rotation": 89.51922278367196,
+            "length": 108.1133439185871,
+            "scaleX": 0.9999331779009434,
+            "scaleY": 0.9999331779009434,
+            "visible": true
+          }
+        ],
+        "bone-sao9th": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.6955329963125934,
+            "length": 29.433354447654505,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.695532996312423,
+            "length": 29.433354447654505,
+            "scaleX": 0.9999999999999973,
+            "scaleY": 0.9999999999999973,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.695532996312423,
+            "length": 29.433354447654505,
+            "scaleX": 0.9999999999999973,
+            "scaleY": 0.9999999999999973,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.695532996312423,
+            "length": 29.433354447654505,
+            "scaleX": 0.9999999999999973,
+            "scaleY": 0.9999999999999973,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.6857706851798753,
+            "length": 29.433354447654505,
+            "scaleX": 1.011926898457545,
+            "scaleY": 1.011926898457545,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": -4.470697213658227,
+            "length": 29.433354447654505,
+            "scaleX": 0.978516670891151,
+            "scaleY": 0.978516670891151,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": -4.709798647963353,
+            "length": 29.433354447654505,
+            "scaleX": 1.006026087198337,
+            "scaleY": 1.006026087198337,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.2050183091199216,
+            "length": 29.433354447654505,
+            "scaleX": 0.9770134807705096,
+            "scaleY": 0.9770134807705096,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": -5.238094136250524,
+            "length": 29.433354447654505,
+            "scaleX": 0.9983408565510743,
+            "scaleY": 0.9983408565510743,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": -5.238094136250524,
+            "length": 29.433354447654505,
+            "scaleX": 0.9983408565510743,
+            "scaleY": 0.9983408565510743,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": -4.0332112416727455,
+            "length": 29.433354447654505,
+            "scaleX": 1.0000668265645454,
+            "scaleY": 1.0000668265645454,
+            "visible": true
+          }
+        ],
+        "bone-i4o3fy": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 78.98987746124698,
+            "length": 28.850255416651994,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": 78.989877461247,
+            "length": 28.850255416651994,
+            "scaleX": 1.0000000000000016,
+            "scaleY": 1.0000000000000016,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": 78.989877461247,
+            "length": 28.850255416651994,
+            "scaleX": 1.0000000000000016,
+            "scaleY": 1.0000000000000016,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": 78.989877461247,
+            "length": 28.850255416651994,
+            "scaleX": 1.0000000000000016,
+            "scaleY": 1.0000000000000016,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": 79.48218556739107,
+            "length": 28.850255416651994,
+            "scaleX": 1.0319589049714133,
+            "scaleY": 1.0319589049714133,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": 79.0896517850697,
+            "length": 28.850255416651994,
+            "scaleX": 1.0220560851209477,
+            "scaleY": 1.0220560851209477,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 78.989877461247,
+            "length": 28.850255416651994,
+            "scaleX": 1.0000000000000016,
+            "scaleY": 1.0000000000000016,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": 77.4779225386464,
+            "length": 28.850255416651994,
+            "scaleX": 1.001863479442925,
+            "scaleY": 1.001863479442925,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": 78.989877461247,
+            "length": 28.850255416651994,
+            "scaleX": 1.0000000000000016,
+            "scaleY": 1.0000000000000016,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": 78.989877461247,
+            "length": 28.850255416651994,
+            "scaleX": 1.0000000000000016,
+            "scaleY": 1.0000000000000016,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": 80.21622568461574,
+            "length": 28.850255416651994,
+            "scaleX": 0.9943164898028839,
+            "scaleY": 0.9943164898028839,
+            "visible": true
+          }
+        ],
+        "bone-qxruoi": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": -66.12701736630412,
+            "length": 30.282039456377756,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": -66.12701736630423,
+            "length": 30.282039456377756,
+            "scaleX": 1.0000000000000022,
+            "scaleY": 1.0000000000000022,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": -66.12701736630423,
+            "length": 30.282039456377756,
+            "scaleX": 1.0000000000000022,
+            "scaleY": 1.0000000000000022,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": -67.85071718303946,
+            "length": 30.282039456377756,
+            "scaleX": 0.9899852630750913,
+            "scaleY": 0.9899852630750913,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": -66.32487548760156,
+            "length": 30.282039456377756,
+            "scaleX": 1.00993217478319,
+            "scaleY": 1.00993217478319,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": -67.54444559687204,
+            "length": 30.282039456377756,
+            "scaleX": 1.0355803297991375,
+            "scaleY": 1.0355803297991375,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": -68.21233296897819,
+            "length": 30.282039456377756,
+            "scaleX": 1.0100585130123187,
+            "scaleY": 1.0100585130123187,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": -71.16619398863861,
+            "length": 30.282039456377756,
+            "scaleX": 1.0691849981774886,
+            "scaleY": 1.0691849981774886,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": -68.43286293002234,
+            "length": 30.282039456377756,
+            "scaleX": 0.9868487868112786,
+            "scaleY": 0.9868487868112786,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": -69.1905852381895,
+            "length": 30.282039456377756,
+            "scaleX": 0.9939087563234449,
+            "scaleY": 0.9939087563234449,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": -69.3590520394713,
+            "length": 30.282039456377756,
+            "scaleX": 1.0040114525427137,
+            "scaleY": 1.0040114525427137,
+            "visible": true
+          }
+        ],
+        "bone-5lbhk2": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 10.224581595500865,
+            "length": 69.84095183788068,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": 10.224581595500709,
+            "length": 69.84095183788068,
+            "scaleX": 1.0000000000000022,
+            "scaleY": 1.0000000000000022,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": 10.224581595500709,
+            "length": 69.84095183788068,
+            "scaleX": 1.0000000000000022,
+            "scaleY": 1.0000000000000022,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": 9.44334880566899,
+            "length": 69.84095183788068,
+            "scaleX": 0.9987311022787532,
+            "scaleY": 0.9987311022787532,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": 9.866818247087267,
+            "length": 69.84095183788068,
+            "scaleX": 1.0177224093240758,
+            "scaleY": 1.0177224093240758,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": 10.2473824113965,
+            "length": 69.84095183788068,
+            "scaleX": 1.0359747265976873,
+            "scaleY": 1.0359747265976873,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 10.404105574278503,
+            "length": 69.84095183788068,
+            "scaleX": 1.0140762507832037,
+            "scaleY": 1.0140762507832037,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": 8.167508951513142,
+            "length": 69.84095183788068,
+            "scaleX": 1.0455930031409435,
+            "scaleY": 1.0455930031409435,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": 9.866818247087068,
+            "length": 69.84095183788068,
+            "scaleX": 1.017722409324074,
+            "scaleY": 1.017722409324074,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": 9.866818247087068,
+            "length": 69.84095183788068,
+            "scaleX": 1.017722409324074,
+            "scaleY": 1.017722409324074,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": 10.122407846980337,
+            "length": 69.84095183788068,
+            "scaleX": 1.018158100126251,
+            "scaleY": 1.018158100126251,
+            "visible": true
+          }
+        ],
+        "bone-z443t6": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": -84.7070522857501,
+            "length": 28.31835980151823,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": -84.70705228575005,
+            "length": 28.31835980151823,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": -84.70705228575005,
+            "length": 28.31835980151823,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": -83.92581949591836,
+            "length": 28.31835980151823,
+            "scaleX": 1.0012705098683277,
+            "scaleY": 1.0012705098683277,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": -84.47098131361018,
+            "length": 28.31835980151823,
+            "scaleX": 0.993439862901153,
+            "scaleY": 0.993439862901153,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": -86.93234470774698,
+            "length": 28.31835980151823,
+            "scaleX": 1.02461754820062,
+            "scaleY": 1.02461754820062,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": -87.4617628868003,
+            "length": 28.31835980151823,
+            "scaleX": 1.0570669325456863,
+            "scaleY": 1.0570669325456863,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": -86.56376591336601,
+            "length": 28.31835980151823,
+            "scaleX": 1.0712238639270293,
+            "scaleY": 1.0712238639270293,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": -86.33055972680654,
+            "length": 28.31835980151823,
+            "scaleX": 1.0549568014637671,
+            "scaleY": 1.0549568014637671,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": -86.33055972680654,
+            "length": 28.31835980151823,
+            "scaleX": 1.0549568014637671,
+            "scaleY": 1.0549568014637671,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": -89.04136520270409,
+            "length": 28.31835980151823,
+            "scaleX": 1.0594598207151413,
+            "scaleY": 1.0594598207151413,
+            "visible": true
+          }
+        ],
+        "bone-irredl": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 64.75275192437195,
+            "length": 25.399231920591312,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": 64.75275192437199,
+            "length": 25.399231920591312,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": 64.75275192437199,
+            "length": 25.399231920591312,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": 68.22339836913372,
+            "length": 25.399231920591312,
+            "scaleX": 1.0253090809946908,
+            "scaleY": 1.0253090809946908,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": 67.38334947131189,
+            "length": 25.399231920591312,
+            "scaleX": 0.9826098219456719,
+            "scaleY": 0.9826098219456719,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": 65.50986463747292,
+            "length": 25.399231920591312,
+            "scaleX": 0.9824955685825888,
+            "scaleY": 0.9824955685825888,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 65.4838622134418,
+            "length": 25.399231920591312,
+            "scaleX": 0.9937655157244851,
+            "scaleY": 0.9937655157244851,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": 67.91675418617045,
+            "length": 25.399231920591312,
+            "scaleX": 0.9790168603674394,
+            "scaleY": 0.9790168603674394,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": 66.69962713826875,
+            "length": 25.399231920591312,
+            "scaleX": 0.9863378109888237,
+            "scaleY": 0.9863378109888237,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": 66.69962713826875,
+            "length": 25.399231920591312,
+            "scaleX": 0.9863378109888237,
+            "scaleY": 0.9863378109888237,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": 67.60831046456012,
+            "length": 25.399231920591312,
+            "scaleX": 0.966802294674645,
+            "scaleY": 0.966802294674645,
+            "visible": true
+          }
+        ],
+        "bone-gphap5": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": -67.3784185719206,
+            "length": 96.12826835206724,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": -67.37841857192056,
+            "length": 96.12826835206724,
+            "scaleX": 0.9999999999999994,
+            "scaleY": 0.9999999999999994,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": -67.37841857192056,
+            "length": 96.12826835206724,
+            "scaleX": 0.9999999999999994,
+            "scaleY": 0.9999999999999994,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": -70.09818909536885,
+            "length": 96.12826835206724,
+            "scaleX": 0.9862506505409635,
+            "scaleY": 0.9862506505409635,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": -69.11863945728938,
+            "length": 96.12826835206724,
+            "scaleX": 1.0104829425957784,
+            "scaleY": 1.0104829425957784,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": -68.09890139451134,
+            "length": 96.12826835206724,
+            "scaleX": 1.0174346732115627,
+            "scaleY": 1.0174346732115627,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": -68.51657797036937,
+            "length": 96.12826835206724,
+            "scaleX": 1.005272708281416,
+            "scaleY": 1.005272708281416,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": -69.33963138033424,
+            "length": 96.12826835206724,
+            "scaleX": 1.0202042578592214,
+            "scaleY": 1.0202042578592214,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": -68.65590904729076,
+            "length": 96.12826835206724,
+            "scaleX": 1.0163482662783505,
+            "scaleY": 1.0163482662783505,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": -69.13391389501426,
+            "length": 96.12826835206724,
+            "scaleX": 1.0158806153917561,
+            "scaleY": 1.0158806153917561,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": -70.17214698100541,
+            "length": 96.12826835206724,
+            "scaleX": 1.029339581609197,
+            "scaleY": 1.029339581609197,
+            "visible": true
+          }
+        ],
+        "bone-zwt9vz": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": -4.025269864592843,
+            "length": 61.57766838372068,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": -4.025269864592929,
+            "length": 61.57766838372068,
+            "scaleX": 1.0000000000000016,
+            "scaleY": 1.0000000000000016,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": -4.025269864592929,
+            "length": 61.57766838372068,
+            "scaleX": 1.0000000000000016,
+            "scaleY": 1.0000000000000016,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.994912996074646,
+            "length": 61.57766838372068,
+            "scaleX": 0.9901689846003432,
+            "scaleY": 0.9901689846003432,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": -4.557883177750568,
+            "length": 61.57766838372068,
+            "scaleX": 0.9896020239518863,
+            "scaleY": 0.9896020239518863,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.7990784994408813,
+            "length": 61.57766838372068,
+            "scaleX": 0.9868108768463347,
+            "scaleY": 0.9868108768463347,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.3154282268586996,
+            "length": 61.57766838372068,
+            "scaleX": 0.9870121771705391,
+            "scaleY": 0.9870121771705391,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.558135007474476,
+            "length": 61.57766838372068,
+            "scaleX": 0.980145241758648,
+            "scaleY": 0.980145241758648,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.4475254131629782,
+            "length": 61.57766838372068,
+            "scaleX": 0.9800406939556026,
+            "scaleY": 0.9800406939556026,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.2071711915294117,
+            "length": 61.57766838372068,
+            "scaleX": 0.9805670352184588,
+            "scaleY": 0.9805670352184588,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.7990784994408813,
+            "length": 61.57766838372068,
+            "scaleX": 0.9868108768463347,
+            "scaleY": 0.9868108768463347,
+            "visible": true
+          }
+        ],
+        "bone-0ry8io": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 48.953130878825306,
+            "length": 24.13906302506774,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": 48.95313087882566,
+            "length": 24.13906302506774,
+            "scaleX": 0.9999999999999974,
+            "scaleY": 0.9999999999999974,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": 48.95313087882566,
+            "length": 24.13906302506774,
+            "scaleX": 0.9999999999999974,
+            "scaleY": 0.9999999999999974,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": 48.95313087882566,
+            "length": 24.13906302506774,
+            "scaleX": 0.9999999999999974,
+            "scaleY": 0.9999999999999974,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": 48.95313087882566,
+            "length": 24.13906302506774,
+            "scaleX": 0.9999999999999974,
+            "scaleY": 0.9999999999999974,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": 44.54556302133679,
+            "length": 24.13906302506774,
+            "scaleX": 0.942746231338797,
+            "scaleY": 0.942746231338797,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 44.24909426193905,
+            "length": 24.13906302506774,
+            "scaleX": 0.9427127088139338,
+            "scaleY": 0.9427127088139338,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": 43.9526545218407,
+            "length": 24.13906302506774,
+            "scaleX": 0.9426539531801962,
+            "scaleY": 0.9426539531801962,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": 46.50049141306104,
+            "length": 24.13906302506774,
+            "scaleX": 0.9710608297922659,
+            "scaleY": 0.9710608297922659,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": 45.73814203915097,
+            "length": 24.13906302506774,
+            "scaleX": 0.9709863697790295,
+            "scaleY": 0.9709863697790295,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": 47.76728313109038,
+            "length": 24.13906302506774,
+            "scaleX": 1.0001255121994033,
+            "scaleY": 1.0001255121994033,
+            "visible": true
+          }
+        ],
+        "bone-bke3bb": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 75.72458306931837,
+            "length": 105.19693915833024,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": 75.72458306931841,
+            "length": 105.19693915833024,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": 75.72458306931841,
+            "length": 105.19693915833024,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": 76.24456488699171,
+            "length": 105.19693915833024,
+            "scaleX": 0.9995226016695627,
+            "scaleY": 0.9995226016695627,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": 76.49019542633528,
+            "length": 105.19693915833024,
+            "scaleX": 0.9890859073687751,
+            "scaleY": 0.9890859073687751,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": 77.98798497109149,
+            "length": 105.19693915833024,
+            "scaleX": 0.9804248452051888,
+            "scaleY": 0.9804248452051888,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 78.94186962843129,
+            "length": 105.19693915833024,
+            "scaleX": 0.9493133877960336,
+            "scaleY": 0.9493133877960336,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": 80.39708904430923,
+            "length": 105.19693915833024,
+            "scaleX": 0.9245414463910211,
+            "scaleY": 0.9245414463910211,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": 79.2875692320355,
+            "length": 105.19693915833024,
+            "scaleX": 0.9423924308247507,
+            "scaleY": 0.9423924308247507,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": 79.2875692320355,
+            "length": 105.19693915833024,
+            "scaleX": 0.9423924308247507,
+            "scaleY": 0.9423924308247507,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": 81.71989825739865,
+            "length": 105.19693915833024,
+            "scaleX": 0.9433468143185821,
+            "scaleY": 0.9433468143185821,
+            "visible": true
+          }
+        ],
+        "bone-m3dtd8": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.168455952073458,
+            "length": 56.7743781057752,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.1684559520735007,
+            "length": 56.7743781057752,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.1684559520735007,
+            "length": 56.7743781057752,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.68843776974677,
+            "length": 56.7743781057752,
+            "scaleX": 1.0004776263484567,
+            "scaleY": 1.0004776263484567,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.403321966278398,
+            "length": 56.7743781057752,
+            "scaleX": 0.9982377361595913,
+            "scaleY": 0.9982377361595913,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": -0.6631437508825968,
+            "length": 56.7743781057752,
+            "scaleX": 0.9800182698404099,
+            "scaleY": 0.9800182698404099,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": -1.0225585500504621,
+            "length": 56.7743781057752,
+            "scaleX": 0.9802560955988534,
+            "scaleY": 0.9802560955988534,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.086094380668584,
+            "length": 56.7743781057752,
+            "scaleX": 0.9965065464111448,
+            "scaleY": 0.9965065464111448,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.743185469812545,
+            "length": 56.7743781057752,
+            "scaleX": 0.9963484376225377,
+            "scaleY": 0.9963484376225377,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.743185469812545,
+            "length": 56.7743781057752,
+            "scaleX": 0.9963484376225377,
+            "scaleY": 0.9963484376225377,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 1.6699027268033002e-15,
+            "y": -5.5836084129112716e-14,
+            "rotation": -3.669439756863241,
+            "length": 56.7743781057752,
+            "scaleX": 0.9815454484877899,
+            "scaleY": 0.9815454484877899,
+            "visible": true
+          }
+        ],
+        "bone-zh69k9": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.3248339874197654,
+            "length": 19.919323515979453,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.324833987419609,
+            "length": 19.919323515979453,
+            "scaleX": 0.9999999999999998,
+            "scaleY": 0.9999999999999998,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.324833987419609,
+            "length": 19.919323515979453,
+            "scaleX": 0.9999999999999998,
+            "scaleY": 0.9999999999999998,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.324833987419609,
+            "length": 19.919323515979453,
+            "scaleX": 0.9999999999999999,
+            "scaleY": 0.9999999999999999,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.7338879539580034,
+            "length": 19.919323515979453,
+            "scaleX": 1.001753993995531,
+            "scaleY": 1.001753993995531,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.7912821604595877,
+            "length": 19.919323515979453,
+            "scaleX": 1.0021097734518636,
+            "scaleY": 1.0021097734518636,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": -5.018806047367448,
+            "length": 19.919323515979453,
+            "scaleX": 1.0047767103067553,
+            "scaleY": 1.0047767103067553,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.3318198429275157,
+            "length": 19.919323515979453,
+            "scaleX": 0.991957242811713,
+            "scaleY": 0.991957242811713,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.3318198429275157,
+            "length": 19.919323515979453,
+            "scaleX": 0.991957242811713,
+            "scaleY": 0.991957242811713,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.3318198429275157,
+            "length": 19.919323515979453,
+            "scaleX": 0.991957242811713,
+            "scaleY": 0.991957242811713,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.3826787052360316,
+            "length": 19.919323515979453,
+            "scaleX": 1.0011945746137008,
+            "scaleY": 1.0011945746137008,
+            "visible": true
+          }
+        ],
+        "bone-pfw68c": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 49.657301811401794,
+            "length": 50.31823398893449,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": 49.65730181140172,
+            "length": 50.31823398893449,
+            "scaleX": 1.0000000000000004,
+            "scaleY": 1.0000000000000004,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": 48.64811604979798,
+            "length": 50.31823398893449,
+            "scaleX": 1.006958336121667,
+            "scaleY": 1.006958336121667,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": 49.376785593313386,
+            "length": 50.31823398893449,
+            "scaleX": 1.0244846722450962,
+            "scaleY": 1.0244846722450962,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": 48.91110413896095,
+            "length": 50.31823398893449,
+            "scaleX": 0.983081883495609,
+            "scaleY": 0.983081883495609,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": 48.59839683152725,
+            "length": 50.31823398893449,
+            "scaleX": 0.9780172287083451,
+            "scaleY": 0.9780172287083451,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 49.983312127903346,
+            "length": 50.31823398893449,
+            "scaleX": 0.9819250741616327,
+            "scaleY": 0.9819250741616327,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": 50.807277380955185,
+            "length": 50.31823398893449,
+            "scaleX": 0.9431819581332793,
+            "scaleY": 0.9431819581332793,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": 46.76889606240728,
+            "length": 50.31823398893449,
+            "scaleX": 0.9970678171664406,
+            "scaleY": 0.9970678171664406,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": 48.01868931971903,
+            "length": 50.31823398893449,
+            "scaleX": 0.9929286593776857,
+            "scaleY": 0.9929286593776857,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": 50.458703816063746,
+            "length": 50.31823398893449,
+            "scaleX": 0.9927833116638531,
+            "scaleY": 0.9927833116638531,
+            "visible": true
+          }
+        ],
+        "bone-djfjhr": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": -5.581347164174446,
+            "length": 58.174696416441215,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": -5.581347164174353,
+            "length": 58.174696416441215,
+            "scaleX": 1.0000000000000004,
+            "scaleY": 1.0000000000000004,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.724019814990953,
+            "length": 58.174696416441215,
+            "scaleX": 0.9859009514410908,
+            "scaleY": 0.9859009514410908,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": -4.00438757997658,
+            "length": 58.174696416441215,
+            "scaleX": 0.9715127204491689,
+            "scaleY": 0.9715127204491689,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": -5.643054207165974,
+            "length": 58.174696416441215,
+            "scaleX": 1.0038361184779576,
+            "scaleY": 1.0038361184779576,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.0052396299093758,
+            "length": 58.174696416441215,
+            "scaleX": 1.0091237562413633,
+            "scaleY": 1.0091237562413633,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": -4.562340802965409,
+            "length": 58.174696416441215,
+            "scaleX": 0.9829480765795047,
+            "scaleY": 0.9829480765795047,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": -5.419928252568532,
+            "length": 58.174696416441215,
+            "scaleX": 1.0011495395128247,
+            "scaleY": 1.0011495395128247,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": -2.563306435231077,
+            "length": 58.174696416441215,
+            "scaleX": 1.0113464364942706,
+            "scaleY": 1.0113464364942706,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": -3.0553773843756673,
+            "length": 58.174696416441215,
+            "scaleX": 1.008348591012518,
+            "scaleY": 1.008348591012518,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": -5.34233282571936,
+            "length": 58.174696416441215,
+            "scaleX": 0.9913330874064946,
+            "scaleY": 0.9913330874064946,
+            "visible": true
+          }
+        ],
+        "bone-y8nzuj": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": -48.89443012492532,
+            "length": 41.725391620014555,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": -48.89443012492562,
+            "length": 41.725391620014555,
+            "scaleX": 1.0000000000000024,
+            "scaleY": 1.0000000000000024,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": -48.89443012492562,
+            "length": 41.725391620014555,
+            "scaleX": 1.0000000000000024,
+            "scaleY": 1.0000000000000024,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": -48.0602777041064,
+            "length": 41.725391620014555,
+            "scaleX": 0.9705867894085369,
+            "scaleY": 0.9705867894085369,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": -49.0036591973835,
+            "length": 41.725391620014555,
+            "scaleX": 0.9557046053066223,
+            "scaleY": 0.9557046053066223,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": -46.73418738689327,
+            "length": 41.725391620014555,
+            "scaleX": 0.9932326183425255,
+            "scaleY": 0.9932326183425255,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": -45.320967674633565,
+            "length": 41.725391620014555,
+            "scaleX": 0.9803656078418673,
+            "scaleY": 0.9803656078418673,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": -43.753532293450434,
+            "length": 41.725391620014555,
+            "scaleX": 0.9958651323348358,
+            "scaleY": 0.9958651323348358,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": -42.102181108503885,
+            "length": 41.725391620014555,
+            "scaleX": 0.9775540864586331,
+            "scaleY": 0.9775540864586331,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": -43.6394295779194,
+            "length": 41.725391620014555,
+            "scaleX": 0.9615465900044802,
+            "scaleY": 0.9615465900044802,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": -47.33264923367362,
+            "length": 41.725391620014555,
+            "scaleX": 0.9785790782449608,
+            "scaleY": 0.9785790782449608,
+            "visible": true
+          }
+        ],
+        "bone-kh6hv0": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "rotation": 3.6377878121641487,
+            "length": 60.646986441346804,
+            "scaleX": 1,
+            "scaleY": 1,
+            "visible": true
+          },
+          {
+            "frame": 1,
+            "x": 0,
+            "y": 0,
+            "rotation": 3.637787812164362,
+            "length": 60.646986441346804,
+            "scaleX": 0.9999999999999989,
+            "scaleY": 0.9999999999999989,
+            "visible": true
+          },
+          {
+            "frame": 2,
+            "x": 0,
+            "y": 0,
+            "rotation": 3.637787812164362,
+            "length": 60.646986441346804,
+            "scaleX": 0.9999999999999989,
+            "scaleY": 0.9999999999999989,
+            "visible": true
+          },
+          {
+            "frame": 4,
+            "x": 0,
+            "y": 0,
+            "rotation": 3.84365655554636,
+            "length": 60.646986441346804,
+            "scaleX": 1.0303027293653655,
+            "scaleY": 1.0303027293653655,
+            "visible": true
+          },
+          {
+            "frame": 5,
+            "x": 0,
+            "y": 0,
+            "rotation": 4.751169208417636,
+            "length": 60.646986441346804,
+            "scaleX": 1.010742906602603,
+            "scaleY": 1.010742906602603,
+            "visible": true
+          },
+          {
+            "frame": 7,
+            "x": 0,
+            "y": 0,
+            "rotation": 3.4903847058151882,
+            "length": 60.646986441346804,
+            "scaleX": 1.0090791345430403,
+            "scaleY": 1.0090791345430403,
+            "visible": true
+          },
+          {
+            "frame": 8,
+            "x": 0,
+            "y": 0,
+            "rotation": 2.7457993840258297,
+            "length": 60.646986441346804,
+            "scaleX": 1.0233676034906283,
+            "scaleY": 1.0233676034906283,
+            "visible": true
+          },
+          {
+            "frame": 10,
+            "x": 0,
+            "y": 0,
+            "rotation": 2.1700279980449437,
+            "length": 60.646986441346804,
+            "scaleX": 1.0110877132787641,
+            "scaleY": 1.0110877132787641,
+            "visible": true
+          },
+          {
+            "frame": 12,
+            "x": 0,
+            "y": 0,
+            "rotation": -1.1889533060730315,
+            "length": 60.646986441346804,
+            "scaleX": 1.0059054495258977,
+            "scaleY": 1.0059054495258977,
+            "visible": true
+          },
+          {
+            "frame": 16,
+            "x": 0,
+            "y": 0,
+            "rotation": 1.3841826232082752,
+            "length": 60.646986441346804,
+            "scaleX": 1.0341362084746792,
+            "scaleY": 1.0341362084746792,
+            "visible": true
+          },
+          {
+            "frame": 19,
+            "x": 0,
+            "y": 0,
+            "rotation": 2.8624983292265256,
+            "length": 60.646986441346804,
+            "scaleX": 1.0300436553584988,
+            "scaleY": 1.0300436553584988,
+            "visible": true
+          }
+        ]
+      },
+      "arrowVisibilityTracks": {},
+      "arrowParentTracks": {},
+      "slashFxVisibilityTracks": {},
+      "slashFxParentTracks": {},
+      "slashFxActionHiddenMap": {}
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>咕噜话 · 合成说话音效</title>
+<style>
+:root{color-scheme:dark; font-family: "Microsoft YaHei",system-ui,sans-serif;background:#11131c;color:#eef0f9}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#292540 0,transparent 46%),#11131c;display:grid;place-items:center;padding:28px 16px}.app{width:min(760px,100%);background:#1c1e2b;border:1px solid #383849;border-radius:22px;padding:32px;box-shadow:0 24px 70px #0005}.top{display:flex;align-items:center;gap:12px}.icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#dac5ff;color:#32214e;font-size:24px;font-weight:bold}h1{margin:0;font-size:23px}p{color:#a9a9bc;line-height:1.6;margin:8px 0 22px;font-size:14px}.field-title{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:bold;margin:25px 0 10px}.hint{font-weight:normal;color:#88899e;font-size:12px}textarea{display:block;width:100%;height:152px;resize:vertical;background:#13151f;color:#f2effb;border:1px solid #3b3c50;border-radius:12px;padding:15px;font:16px/1.7 inherit;font-family:inherit;font-size:16px;outline:none}textarea:focus{border-color:#c0a2fa;box-shadow:0 0 0 3px #c0a2fa22}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:25px 0}.control label{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#d5d4e4}.control output{color:#c9aff9;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#c4a4fa;margin:13px 0 0}.vowel-option{display:flex;align-items:center;gap:9px;margin:0 0 21px;color:#ded9eb;font-size:14px}.vowel-option input{accent-color:#c4a4fa;width:16px;height:16px}.vowel-option span{color:#9998ac;font-size:12px}.buttons{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button{border:0;border-radius:10px;padding:12px 20px;font:600 14px inherit;font-family:inherit;font-size:14px;cursor:pointer}.play{background:#d0b5ff;color:#26183d}.play:hover{background:#e0ccff}.stop{background:#333545;color:#e9e7f4}.stop:hover{background:#404254}button:disabled{opacity:.42;cursor:not-allowed}.status{margin-left:auto;color:#a8a6ba;font-size:13px;min-height:1.3em}.note{border-top:1px solid #353544;margin:24px 0 0;padding-top:17px;color:#8e8ea3;font-size:12px}.note strong{color:#cbc8da}.bars{margin-left:auto;display:flex;gap:4px;align-items:center;height:25px}.bars i{width:4px;border-radius:4px;background:#b999ee;height:8px}.bars i:nth-child(2),.bars i:nth-child(4){height:17px}.bars i:nth-child(3){height:24px}.playing .bars i{animation:bounce .45s infinite alternate}.playing .bars i:nth-child(even){animation-delay:.2s}@keyframes bounce{to{transform:scaleY(.35);opacity:.5}}@media(max-width:540px){.app{padding:23px}.controls{grid-template-columns:1fr;gap:15px}.status{width:100%;margin:6px 0 0}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <div class="top"><div class="icon">♪</div><div><h1>咕噜话</h1><span class="hint">角色说话音效模拟器</span></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <p>把文字变成轻快的合成音，让角色用自己的声音说话。</p>
+  <div class="field-title"><label for="text">输入台词</label><span class="hint" id="count">0 / 2000</span></div>
+  <textarea id="text" maxlength="2000" placeholder="在这里输入要说的话……">你好！今天要去哪里冒险？</textarea>
+  <div class="controls">
+    <div class="control"><label for="speed">语速 <output id="speedValue">1.0×</output></label><input id="speed" type="range" min="0.6" max="1.8" step="0.1" value="1"></div>
+    <div class="control"><label for="pitch">音高 <output id="pitchValue">1.0×</output></label><input id="pitch" type="range" min="0.5" max="2" step="0.1" value="1"></div>
+    <div class="control"><label for="volume">音量 <output id="volumeValue">50%</output></label><input id="volume" type="range" min="0" max="100" step="1" value="50"></div>
+  </div>
+  <div class="field-title"><span>&#x89D2;&#x8272;&#x97F3;&#x8272;</span></div>
+  <div class="controls">
+    <div class="control"><label for="pitchVariation"><span>&#x97F3;&#x9AD8;&#x6CE2;&#x52A8;</span><output id="pitchVariationValue">35%</output></label><input id="pitchVariation" type="range" min="0" max="100" step="1" value="35"></div>
+    <div class="control"><label for="formantShift"><span>&#x5171;&#x632F;&#x5CF0;&#x4F4D;&#x7F6E;</span><output id="formantShiftValue">0.0 st</output></label><input id="formantShift" type="range" min="-2" max="2" step="0.1" value="0"></div>
+    <div class="control"><label for="resonance"><span>&#x5171;&#x632F;&#x5F3A;&#x5EA6;</span><output id="resonanceValue">50%</output></label><input id="resonance" type="range" min="0" max="100" step="1" value="50"></div>
+    <div class="control"><label for="brightness"><span>&#x8C10;&#x6CE2;&#x660E;&#x6697;</span><output id="brightnessValue">50%</output></label><input id="brightness" type="range" min="0" max="100" step="1" value="50"></div>
+    <div class="control"><label for="onsetIntensity"><span>&#x58F0;&#x6BCD;&#x8D77;&#x97F3;</span><output id="onsetIntensityValue">100%</output></label><input id="onsetIntensity" type="range" min="0" max="200" step="5" value="100"></div>
+    <div class="control"><label for="rhythmVariation"><span>&#x8282;&#x594F;&#x53D8;&#x5316;</span><output id="rhythmVariationValue">50%</output></label><input id="rhythmVariation" type="range" min="0" max="100" step="1" value="50"></div>
+  </div>
+  <label class="vowel-option"><input id="vowel" type="checkbox" checked> 口型变化 <span>（按韵母改变音色）</span></label>
+  <label class="vowel-option"><input id="initials" type="checkbox" checked> 声母起音 <span>（取消勾选可对比）</span></label>
+  <div class="buttons"><button type="button" class="play" id="play">▶ 播放台词</button><button type="button" class="stop" id="stop" disabled>■ 停止</button><span class="status" id="status" role="status" aria-live="polite">准备就绪</span></div>
+  <p class="note"><strong>音效说明</strong>　音高以小幅移动为主，偶尔跳高；韵母改变口型音色，声母用短噪声或有声音头模拟。重音略拉长，标点控制停顿和句尾音调。此工具生成的是拟声效果，不会朗读可辨识的人声。</p>
+</main>
+<script src="talking-synth-pinyin.js"></script>
+<script src="talking-synth-engine.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const text = $('text'), app = $('app'), play = $('play'), stop = $('stop'), status = $('status');
+  const voice = TalkingSynth.createPlayer();
+  let playbackId = 0;
+  function update() {
+    $('count').textContent = text.value.length + ' / 2000';
+    $('speedValue').textContent = Number($('speed').value).toFixed(1) + '×';
+    $('pitchValue').textContent = Number($('pitch').value).toFixed(1) + '×';
+    $('volumeValue').textContent = $('volume').value + '%';
+    $('pitchVariationValue').textContent = $('pitchVariation').value + '%';
+    $('formantShiftValue').textContent = Number($('formantShift').value).toFixed(1) + ' st';
+    $('resonanceValue').textContent = $('resonance').value + '%';
+    $('brightnessValue').textContent = $('brightness').value + '%';
+    $('onsetIntensityValue').textContent = $('onsetIntensity').value + '%';
+    $('rhythmVariationValue').textContent = $('rhythmVariation').value + '%';
+  }
+  ['text','speed','pitch','volume','pitchVariation','formantShift','resonance','brightness','onsetIntensity','rhythmVariation'].forEach(id => $(id).addEventListener('input', update));
+  function finish(message) {
+    playbackId++;
+    voice.stop();
+    app.classList.remove('playing'); stop.disabled = true; status.textContent = message;
+  }
+  stop.addEventListener('click', () => finish('已停止'));
+  play.addEventListener('click', async () => {
+    finish('准备播放');
+    const currentPlayback = playbackId;
+    const voiceOptions = {
+      speed: +$('speed').value,
+      pitch: +$('pitch').value,
+      pitchVariation: +$('pitchVariation').value / 100,
+      formantShift: +$('formantShift').value,
+      resonance: +$('resonance').value / 100,
+      brightness: +$('brightness').value / 100,
+      onset: +$('onsetIntensity').value / 100,
+      rhythm: +$('rhythmVariation').value / 100,
+      volume: +$('volume').value / 100,
+      vowel: $('vowel').checked,
+      initials: $('initials').checked
+    };
+    try {
+      const playing = await voice.play(text.value, voiceOptions, () => finish('播放完成'));
+      if (currentPlayback !== playbackId) return;
+      if (!playing) { status.textContent = '请输入一些文字'; return; }
+      app.classList.add('playing'); stop.disabled = false; status.textContent = '正在播放…';
+    } catch (error) {
+      if (currentPlayback === playbackId) finish(error.message || '播放失败，请重试');
+    }
+  });
+  update();
+})();
+</script>
+</body></html>

@@ -49,10 +49,10 @@ function parseDialogueInlineSegments(text: string): DialogueInlineSegment[] {
   return segments;
 }
 
-function renderTypewriterCharacters(text: string, startDelayMs: number): string {
+function renderTypewriterCharacters(text: string, startDelayMs: number, characterDelayMs: number): string {
   return Array.from(text)
     .map((character, index) => {
-      const delayMs = startDelayMs + index * TYPEWRITER_CHAR_MS;
+      const delayMs = startDelayMs + index * characterDelayMs;
 
       return `<span class="c-dialogue-typewriter__char" ${DIALOGUE_TYPEWRITER_DELAY_DATA_ATTRIBUTE}="${delayMs}">${escapeHtml(character)}</span>`;
     })
@@ -61,16 +61,17 @@ function renderTypewriterCharacters(text: string, startDelayMs: number): string 
 
 function renderTypewriterInlineText(
   text: string,
-  startDelayMs: number
+  startDelayMs: number,
+  characterDelayMs: number
 ): { markup: string; visibleCharacters: number } {
   let nextDelayMs = startDelayMs;
   let visibleCharacters = 0;
   const markup = parseDialogueInlineSegments(text)
     .map((segment) => {
-      const segmentMarkup = renderTypewriterCharacters(segment.text, nextDelayMs);
+      const segmentMarkup = renderTypewriterCharacters(segment.text, nextDelayMs, characterDelayMs);
       const segmentLength = Array.from(segment.text).length;
 
-      nextDelayMs += segmentLength * TYPEWRITER_CHAR_MS;
+      nextDelayMs += segmentLength * characterDelayMs;
       visibleCharacters += segmentLength;
 
       return segment.emphasized
@@ -87,17 +88,18 @@ function renderTypewriterInlineText(
 
 export function renderDialogueTypewriterLines(
   lines: string[],
-  lineClassName = "c-grain-shop-dialogue__line"
+  lineClassName = "c-grain-shop-dialogue__line",
+  characterDelayMs = TYPEWRITER_CHAR_MS
 ): { markup: string; totalDurationMs: number } {
   let nextLineDelayMs = 0;
   const markup = lines
     .map((line) => {
       const lineDelayMs = nextLineDelayMs;
       const visibleLine = stripDialogueInlineMarkup(line);
-      const renderedLine = renderTypewriterInlineText(line, lineDelayMs);
+      const renderedLine = renderTypewriterInlineText(line, lineDelayMs, characterDelayMs);
 
       nextLineDelayMs +=
-        renderedLine.visibleCharacters * TYPEWRITER_CHAR_MS + TYPEWRITER_LINE_GAP_MS;
+        renderedLine.visibleCharacters * characterDelayMs + TYPEWRITER_LINE_GAP_MS;
 
       return `<p class="${lineClassName} c-dialogue-typewriter-line" aria-label="${escapeHtml(visibleLine)}"><span class="c-dialogue-typewriter__chars" aria-hidden="true">${renderedLine.markup}</span></p>`;
     })

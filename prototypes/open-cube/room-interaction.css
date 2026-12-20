@@ -1,0 +1,213 @@
+.room-interaction {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.room-interaction .room-chat-button {
+  --chat-width: min(78px, calc(100cqw - 12px));
+  --chat-right-limit: calc(100cqw - var(--chat-width) - 6px);
+  --chat-preferred-left: calc(var(--anchor-x, 50cqw) + 24px);
+  --chat-edge-shift: clamp(0px, calc((var(--chat-preferred-left) - var(--chat-right-limit)) * .55), 13px);
+  position: absolute;
+  z-index: 1;
+  left: clamp(6px, var(--chat-preferred-left), var(--chat-right-limit));
+  top: clamp(21px, calc(var(--anchor-y, 50%) + var(--chat-edge-shift)), calc(100% - 21px));
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: var(--chat-width);
+  min-height: 29px;
+  margin: 0;
+  padding: 0 4px;
+  border: 1px solid #e9ba9f;
+  border-radius: 999px;
+  color: #663721;
+  background: linear-gradient(#fff4e8, #ffe7d4);
+  box-shadow: 0 3px 5px #65341e42, inset 0 1px 0 #fffaf3;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .38s ease, visibility 0s linear .38s;
+}
+
+.room-interaction .room-chat-button[hidden] { display: none; }
+
+.room-interaction .room-chat-button.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.room-interaction .room-chat-button:hover { background: #fff2e5; }
+.room-chat-button svg { flex: 0 0 auto; width: 17px; height: 17px; }
+.room-chat-button::after { content: ""; position: absolute; inset: -7px 0; }
+.room-chat-button:focus-visible, .room-dialogue__continue:focus-visible {
+  outline: 2px solid #f4bc65;
+  outline-offset: 3px;
+}
+
+.room-tap-ripple {
+  position: absolute;
+  z-index: 2;
+  width: 116px;
+  height: 116px;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  animation: room-tap-fade 1.06s linear both;
+}
+
+.room-tap-ripple__wave,
+.room-tap-ripple__echo,
+.room-tap-ripple__stars {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.room-tap-ripple__wave {
+  fill: none;
+  filter: drop-shadow(0 0 5px #ffd984) drop-shadow(0 1px 1px #8b4b33a8);
+  animation: room-tap-wave .89s linear both, room-tap-wave-opacity .89s ease-out both;
+}
+
+.room-tap-ripple circle { vector-effect: non-scaling-stroke; }
+.room-tap-ripple__rim { stroke: #c88738; stroke-width: 3.7; }
+.room-tap-ripple__shine { stroke: #fff0b0; stroke-width: 1.8; }
+
+.room-tap-ripple__echo {
+  fill: none;
+  stroke: #c1924c;
+  stroke-width: 1.7;
+  filter: drop-shadow(0 0 3px #fff1b3);
+  animation: room-tap-wave .86s .14s linear both, room-tap-wave-opacity .86s .14s ease-out both;
+}
+
+.room-tap-ripple__stars {
+  fill: #fff3c5;
+  stroke: #bd803e;
+  stroke-width: .8;
+  filter: drop-shadow(0 0 3px #ffcc75);
+  animation: room-tap-stars 1s linear both, room-tap-wave-opacity 1s .06s ease-out both;
+}
+
+@keyframes room-tap-fade {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes room-tap-wave {
+  from { transform: scale(var(--tap-wave-start, .13)); }
+  to { transform: scale(var(--tap-wave-end, 1.42)); }
+}
+
+@keyframes room-tap-wave-opacity {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  50% { opacity: .91; }
+  100% { opacity: 0; }
+}
+
+@keyframes room-tap-stars {
+  from { transform: scale(.12) rotate(-8deg); }
+  to { transform: scale(1.18) rotate(6deg); }
+}
+
+.room-dialogue {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.room-dialogue::backdrop { background: rgb(32 20 22 / 18%); }
+
+.room-dialogue__card {
+  position: absolute;
+  left: var(--dialogue-x, 50%);
+  bottom: var(--dialogue-bottom, 14px);
+  transform: translateX(-50%);
+  width: min(560px, var(--dialogue-width, calc(100% - 24px)));
+  min-height: 108px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 24px 14px 5px;
+  border-radius: 0 18px 0 18px;
+  color: #493525;
+  background: linear-gradient(150deg, rgb(255 249 235 / 96%), rgb(247 231 201 / 91%));
+  box-shadow: 0 5px 16px #54342739;
+}
+
+.room-dialogue__ornament {
+  position: absolute;
+  inset: 7px 15px auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 12px;
+  color: #b88742;
+  pointer-events: none;
+}
+
+.room-dialogue__ornament::before, .room-dialogue__ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+.room-dialogue__ornament::after { transform: scaleX(-1); }
+
+.room-dialogue__line {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.room-dialogue__text .c-dialogue-typewriter__char { opacity: 0; }
+.room-dialogue__text .c-dialogue-typewriter__char.is-visible { opacity: 1; }
+
+.room-dialogue .room-dialogue__continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  color: #89602d;
+  background: transparent;
+}
+
+.room-dialogue .room-dialogue__continue:hover { color: #51371a; }
+.room-dialogue__continue svg { flex: 0 0 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .room-interaction .room-chat-button { transition: none; }
+  .room-tap-ripple {
+    --tap-wave-start: .34;
+    --tap-wave-end: .9;
+    animation-duration: .52s;
+  }
+  .room-tap-ripple__wave { animation-duration: .43s; }
+  .room-tap-ripple__echo { animation-duration: .4s; animation-delay: .08s; }
+  .room-tap-ripple__stars {
+    animation: none;
+    transform: scale(.62);
+  }
+}

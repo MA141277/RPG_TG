@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171b1a">
+  <title>透视立方体</title>
+  <link rel="stylesheet" href="./room-interaction.css">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body { color: #e8eae3; background: #171b1a; font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif; }
+    .app { min-height: 100dvh; display: flex; flex-direction: column; overflow: visible; }
+    .header { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: max(16px, env(safe-area-inset-top)) 20px 12px; }
+    .title { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: .06em; }
+    .badge { color: #aeb8ab; font-size: 11px; letter-spacing: .08em; white-space: nowrap; }
+    .stage { flex: none; height: min(52dvh, 540px); min-height: 280px; display: grid; place-items: center; padding: 8px 16px; overflow: hidden; }
+    .frame { flex: none; position: relative; overflow: hidden; background: #202321; outline: 1px solid #657069; touch-action: none; cursor: grab; }
+    .frame:active { cursor: grabbing; }
+    .frame[data-furniture-edit="true"] { cursor: crosshair; }
+    .frame canvas { display: block; width: 100%; height: 100%; transform-origin: center; pointer-events: none; }
+    .panel { flex: 0 0 auto; padding: 14px 20px max(16px, env(safe-area-inset-bottom)); background: #202624; border-top: 1px solid #39413d; }
+    .controls { max-width: 720px; margin: 0 auto; }
+    .row { display: flex; align-items: center; gap: 12px; min-height: 36px; }
+    .row + .row { margin-top: 8px; }
+    label { color: #c9d0c6; font-size: 13px; white-space: nowrap; }
+    select, button { color: #edf0e8; background: #303a34; border: 1px solid #536056; border-radius: 6px; font: inherit; font-size: 13px; }
+    select { padding: 6px 28px 6px 9px; }
+    button { margin-left: auto; padding: 7px 10px; cursor: pointer; }
+    button:hover { background: #3c4940; }
+    input[type="range"] { flex: 1; min-width: 60px; accent-color: #b7d1a6; }
+    output { min-width: 42px; color: #cbd7c6; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+    .hint { margin: 10px 0 0; color: #9eaaa1; font-size: 11px; line-height: 1.5; }
+    .hint span { white-space: nowrap; }
+    .parameter-panel { max-width: 720px; margin: 12px auto 0; }
+    .parameter-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #c9d0c6; font-size: 13px; }
+    .parameter-header button { margin-left: 0; }
+    .mode-toggle { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #536056; border-radius: 6px; background: #171b1a; }
+    .mode-toggle button { margin: 0; min-width: 64px; padding: 5px 10px; border-color: transparent; background: transparent; }
+    .mode-toggle button[aria-pressed="true"] { background: #465448; border-color: #748471; }
+    .editor-panel { margin-top: 12px; padding-top: 10px; border-top: 1px solid #39413d; }
+    .editor-panel[hidden] { display: none; }
+    .editor-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #c9d0c6; font-size: 13px; }
+    .editor-title button { margin-left: 0; }
+    textarea { width: 100%; min-height: 132px; margin-top: 7px; padding: 9px; resize: vertical; color: #cbd7c6; background: #171b1a; border: 1px solid #536056; border-radius: 6px; font: 11px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    @media (max-height: 500px) { .header { padding-top: 8px; padding-bottom: 4px; } .panel { padding-top: 6px; padding-bottom: 6px; } .row + .row { margin-top: 0; } .hint { margin-top: 2px; } }
+    @media (max-width: 600px) {
+      html, body { height: auto; min-height: 100%; }
+      body { overflow-x: hidden; }
+      .app { height: auto; min-height: 100dvh; overflow: visible; }
+      .header { padding-left: 12px; padding-right: 12px; }
+      .header .badge { max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+      .stage { flex: none; height: min(42dvh, 360px); min-height: 220px; }
+      .panel, .controls { width: 100%; max-width: 100%; min-width: 0; }
+      .panel { padding-left: 12px; padding-right: 12px; }
+      .row { width: 100%; min-width: 0; gap: 8px; }
+      .row label { flex: 0 0 auto; font-size: 12px; }
+      .row input[type="range"] { width: 0; min-width: 0; flex: 1 1 0; }
+      .row output { flex: 0 0 36px; min-width: 0; font-size: 11px; }
+      .range-row { display: grid; grid-template-columns: max-content minmax(0, 1fr) 36px; }
+      .range-row label { grid-column: 1; }
+      .range-row input[type="range"] { grid-column: 2; width: 100%; max-width: 100%; min-width: 0; }
+      .range-row output { grid-column: 3; }
+      .hint { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header"><h1 class="title">透视立方体</h1><span class="badge">THREE.JS · CAMERA STUDY</span></header>
+    <section class="stage" aria-label="场景预览区域">
+      <div class="frame" aria-label="拖拽平移画面" tabindex="-1">
+        <div class="room-interaction">
+          <button class="room-chat-button" type="button" aria-haspopup="dialog" aria-controls="room-dialogue" inert>
+            <svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
+              <defs>
+                <linearGradient id="room-heart-fill" x2="0" y2="1">
+                  <stop stop-color="#ffc6d2"/>
+                  <stop offset="1" stop-color="#ec7397"/>
+                </linearGradient>
+              </defs>
+              <path d="M13 23 4.2 14.6C-2.5 8.2 6.1 0 13 7.1c6.9-7.1 15.5 1.1 8.8 7.5Z" fill="url(#room-heart-fill)" stroke="#cf6581" stroke-width="1.25" stroke-linejoin="round"/>
+              <path d="M5.6 9.9a3.4 3.4 0 0 1 3.1-2.7" fill="none" stroke="#fff1f4" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            聊一聊
+          </button>
+          <template id="room-ripple-template">
+            <svg class="room-tap-ripple" viewBox="0 0 120 120" aria-hidden="true">
+              <g class="room-tap-ripple__wave">
+                <circle class="room-tap-ripple__rim" cx="60" cy="60" r="42"/>
+                <circle class="room-tap-ripple__shine" cx="60" cy="60" r="42"/>
+              </g>
+              <circle class="room-tap-ripple__echo" cx="60" cy="60" r="34"/>
+              <g class="room-tap-ripple__stars">
+                <path d="M60 7q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7Z"/>
+                <path d="M101 23q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5Z"/>
+                <path d="M105 76q1 5 5 6-4 1-5 6-1-5-5-6 4-1 5-6Z"/>
+                <path d="M44 99q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5Z"/>
+                <path d="M18 58q1 5 5 6-4 1-5 6-1-5-5-6 4-1 5-6Z"/>
+                <path d="M25 27q1 3 4 4-3 1-4 4-1-3-4-4 3-1 4-4Z"/>
+              </g>
+            </svg>
+          </template>
+        </div>
+      </div>
+    </section>
+    <section class="panel" aria-label="画面控制">
+      <div class="controls">
+        <div class="row">
+          <label for="ratio">画面比例</label>
+          <select id="ratio">
+            <option value="9:16">9 : 16 竖屏</option>
+            <option value="3:4">3 : 4</option>
+            <option value="1:1">1 : 1</option>
+            <option value="16:9">16 : 9 横屏</option>
+          </select>
+          <button id="reset" type="button">重置画面</button>
+        </div>
+        <div class="row range-row">
+          <label for="zoom">画面缩放</label>
+          <input id="zoom" type="range" min="100" max="250" step="1" value="110">
+          <output id="zoom-value" for="zoom">110%</output>
+        </div>
+        <div class="row range-row">
+          <label for="width">左右宽度</label>
+          <input id="width" type="range" min="100" max="250" step="1" value="180">
+          <output id="width-value" for="width">180%</output>
+        </div>
+        <div class="row range-row">
+          <label for="depth">前后深度</label>
+          <input id="depth" type="range" min="100" max="300" step="1" value="300">
+          <output id="depth-value" for="depth">300%</output>
+        </div>
+        <div class="row">
+          <label for="character-action">角色动作</label>
+          <select id="character-action">
+            <option value="initial">初始</option>
+            <option value="walk">走</option>
+            <option value="rest" selected>休息</option>
+          </select>
+          <span class="badge">Spine 物块预览</span>
+        </div>
+        <div class="row">
+          <label>控制模式</label>
+          <div class="mode-toggle" role="group" aria-label="控制模式">
+            <button id="camera-mode" type="button" aria-pressed="true">相机</button>
+            <button id="character-mode" type="button" aria-pressed="false">人物</button>
+          </div>
+          <span class="badge" id="mode-hint">WASD 移动相机</span>
+        </div>
+        <div class="row">
+          <label>家具编辑</label>
+          <button id="furniture-mode" type="button" aria-pressed="false">布置家具</button>
+          <span class="badge">画面拖动位置 · 滚轮缩放</span>
+        </div>
+        <section id="furniture-editor" class="editor-panel" aria-label="家具编辑器" hidden>
+          <div class="editor-title"><span>家具参数</span><button id="copy-furniture" type="button">复制家具 JSON</button></div>
+          <div class="row"><label for="furniture-select">选择家具</label><select id="furniture-select"></select></div>
+          <p class="hint">在预览画面任意位置拖动当前家具移动；滚轮等比例放大或缩小。家具保持正面朝向镜头。</p>
+          <div class="row range-row"><label for="furniture-y">上下 Y</label><input id="furniture-y" type="range" min="-2" max="3" step="0.01"><output id="furniture-y-value" for="furniture-y">0.00</output></div>
+          <div class="row range-row"><label for="furniture-float">离后墙距离</label><input id="furniture-float" type="range" min="0" max="1" step="0.01" value="0.04"><output id="furniture-float-value" for="furniture-float">0.04</output></div>
+          <div class="row range-row"><label for="furniture-height">家具高度</label><input id="furniture-height" type="range" min="0.2" max="4.5" step="0.01"><output id="furniture-height-value" for="furniture-height">0.00</output></div>
+          <div class="row range-row"><label for="furniture-rotation">旋转角度</label><input id="furniture-rotation" type="range" min="-180" max="180" step="1" value="0"><output id="furniture-rotation-value" for="furniture-rotation">0°</output></div>
+          <div class="row"><label>当前位置</label><output id="furniture-position-value">X 0.00 · Z 0.00</output></div>
+          <div class="row"><label>当前尺寸</label><output id="furniture-size-value">0.00 × 0.00</output></div>
+        </section>
+        <div class="row range-row">
+          <label for="ambient">环境光强度</label>
+          <input id="ambient" type="range" min="0" max="3" step="0.05" value="1.6">
+          <output id="ambient-value" for="ambient">1.60</output>
+        </div>
+        <div class="row range-row"><label for="light-x">点光源左右 X</label><input id="light-x" type="range" min="-8" max="8" step="0.1" value="0"><output id="light-x-value" for="light-x">0.00</output></div>
+        <div class="row range-row"><label for="light-y">点光源高度 Y</label><input id="light-y" type="range" min="-1.5" max="3.8" step="0.1" value="1.2"><output id="light-y-value" for="light-y">1.20</output></div>
+        <div class="row range-row"><label for="light-z">点光源深度 Z</label><input id="light-z" type="range" min="-12" max="8" step="0.1" value="0"><output id="light-z-value" for="light-z">0.00</output></div>
+        <div class="row range-row"><label for="light-intensity">点光源强度</label><input id="light-intensity" type="range" min="0" max="80" step="0.5" value="38"><output id="light-intensity-value" for="light-intensity">38.0</output></div>
+        <p class="hint"><span>W / A / S / D 移动</span> · <span>Q / E 升降</span> · <span>拖动画面平移</span><br>房间宽度以中线向两侧扩展，深度向后加长。</p>
+        <section class="parameter-panel" aria-label="相机参数">
+          <div class="parameter-header"><span>相机参数（可复制给我）</span><button id="copy-parameters" type="button">复制参数</button></div>
+          <textarea id="camera-parameters" readonly spellcheck="false" aria-label="当前相机参数"></textarea>
+        </section>
+      </div>
+    </section>
+  </main>
+  <dialog id="room-dialogue" class="room-dialogue" aria-label="剧情对话">
+    <div class="room-dialogue__card">
+      <div class="room-dialogue__ornament" aria-hidden="true">
+        <svg viewBox="0 0 36 12" width="36" height="12" fill="none">
+          <path d="m18 1 5 5-5 5-5-5Z" stroke="currentColor"/>
+          <path d="m18 4 2 2-2 2-2-2ZM7 3l3 3-3 3-3-3Zm22 0 3 3-3 3-3-3Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="room-dialogue__text" aria-live="polite"></div>
+      <button class="room-dialogue__continue" type="button" aria-label="继续对话" autofocus>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </dialog>
+  <script src="../../tools/talking-synth-pinyin.js"></script>
+  <script src="../../tools/talking-synth-engine.js"></script>
+  <script type="module" src="./main.mjs"></script>
+</body>
+</html>

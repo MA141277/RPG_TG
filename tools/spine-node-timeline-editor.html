@@ -178,6 +178,42 @@
         display: none;
       }
 
+      .motion-track-panel {
+        border-top: 1px solid var(--line);
+      }
+
+      .motion-track-status {
+        min-height: 32px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: #171a1d;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .motion-track-status.error { color: var(--danger); }
+      .motion-track-status.ok { color: var(--ok); }
+
+      .motion-frame-list {
+        display: grid;
+        gap: 3px;
+        max-height: 110px;
+        overflow: auto;
+        font-size: 11px;
+      }
+
+      .motion-frame-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 8px;
+        padding: 4px 6px;
+        border-radius: 4px;
+        background: #171a1d;
+      }
+
+      .motion-frame-row.error { color: var(--danger); }
+
       .app.binding-mode .bind-only {
         display: block;
       }
@@ -299,6 +335,21 @@
         touch-action: none;
         user-select: none;
         -webkit-user-drag: none;
+      }
+
+      #motionReferenceOverlay {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: move;
+      }
+
+      #motionReferenceOverlay[hidden] {
+        display: none;
       }
 
       .stage-hint {
@@ -606,6 +657,8 @@
         <div class="toolbar">
           <button id="newProjectBtn" type="button">新建</button>
           <button id="importBtn" type="button">导入 JSON</button>
+          <button id="psdImportBtn" type="button">PSD 分层导入</button>
+          <input id="psdImportInput" class="file-input" type="file" accept=".psd,image/vnd.adobe.photoshop" />
           <button id="exportBtn" type="button">导出 JSON</button>
           <button id="sampleBtn" type="button">示例</button>
           <button id="walkSampleBtn" type="button">侧面行走</button>
@@ -616,9 +669,12 @@
           <button id="slashSampleBtn" type="button" hidden>侧身劈砍</button>
           <button id="threeQuarterSampleBtn" type="button" hidden>70度侧身</button>
           <button id="viewToggleBtn" type="button">骨骼视图</button>
+          <button id="motionInteractionModeBtn" class="mode-button" type="button">调整 Spine</button>
+          <button id="nodeSegmentationViewBtn" class="mode-button" type="button">节点分区</button>
           <button id="skeletonOverlayBtn" type="button">显示骨骼</button>
           <button id="specialAnchorToggleBtn" type="button">显示轮廓锚点</button>
-          <button id="nodeModeBtn" class="mode-button active" type="button">节点移动</button>
+          <button id="ragdollModeBtn" class="mode-button active" type="button">布娃娃模式</button>
+          <button id="gridModeBtn" class="mode-button" type="button">网格模式</button>
           <button id="boneModeBtn" class="mode-button" type="button">骨骼移动</button>
           <button id="stretchModeBtn" class="mode-button" type="button">骨骼伸缩</button>
           <input id="fileInput" class="file-input" type="file" accept=".json,application/json" />
@@ -627,6 +683,30 @@
         </div>
       </header>
 
+      <dialog id="psdImportDialog" aria-labelledby="psdImportTitle">
+        <h2 id="psdImportTitle">PSD 分层导入</h2>
+        <p id="psdImportInfo"></p>
+        <p>选择要导入的可见栅格图层；文字、智能对象及矢量图层需先在 PSD 中栅格化。骨骼与绑定需手动创建。</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="psdSizePreset">相对默认人物大小</label>
+            <select id="psdSizePreset">
+              <option value="50">50%</option><option value="75">75%</option><option value="100" selected>100%</option>
+              <option value="125">125%</option><option value="150">150%</option><option value="custom">自定义</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="psdSizePercent">大小比例（1%–500%）</label>
+            <input id="psdSizePercent" type="number" min="1" max="500" step="1" value="100">
+          </div>
+        </div>
+        <p>100% 为默认剑士人物高度；预览左侧标尺表示默认高度。图层中的可见内容决定尺寸。</p>
+        <canvas id="psdImportPreview" width="220" height="220" aria-label="所选图层预览"></canvas>
+        <div id="psdImportLayers" style="max-height: 300px; overflow: auto;"></div>
+        <p id="psdImportStatus" role="status"></p>
+        <button id="psdImportConfirm" type="button">导入所选图层</button>
+        <button id="psdImportCancel" type="button">取消</button>
+      </dialog>
       <main class="workspace">
         <aside class="panel">
           <section class="panel-section">
@@ -736,10 +816,56 @@
               </div>
             </div>
           </section>
+          <section id="motionTrackingPanel" class="panel-section motion-track-panel">
+            <div class="panel-title">参考序列跟踪</div>
+            <div class="bind-note">一次多选整组图片，按文件名自然排序；首图对应起始帧，其余图片各生成下一帧。</div>
+            <div class="field">
+              <label for="motionTrackingInput">图片组</label>
+              <input id="motionTrackingInput" type="file" accept="image/*" multiple />
+            </div>
+            <div id="motionTrackingFrameList" class="motion-frame-list" aria-live="polite"></div>
+            <div class="field">
+              <label for="motionTrackingOpacity">主画布参考图透明度</label>
+              <input id="motionTrackingOpacity" type="range" min="0.1" max="0.9" step="0.05" value="0.45" />
+            </div>
+            <div class="bind-note">首图通过纹理与边缘特征自动匹配缩放和平移；骨骼节点只用于对齐后的动作跟踪。下面的缩放与偏移可微调。</div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="motionTrackingStart">起始帧</label>
+                <input id="motionTrackingStart" type="number" min="1" step="1" />
+              </div>
+              <div class="field">
+                <label for="motionTrackingScale">图片缩放</label>
+                <input id="motionTrackingScale" type="number" min="0.1" step="0.01" value="1" />
+              </div>
+              <div class="field">
+                <label for="motionTrackingOffsetX">对齐 X</label>
+                <input id="motionTrackingOffsetX" type="number" step="1" value="0" />
+              </div>
+              <div class="field">
+                <label for="motionTrackingOffsetY">对齐 Y</label>
+                <input id="motionTrackingOffsetY" type="number" step="1" value="0" />
+              </div>
+            </div>
+            <div class="button-row three">
+              <button id="motionTrackingStartBtn" type="button">开始跟踪</button>
+              <button id="motionTrackingPrevBtn" type="button">上一张</button>
+              <button id="motionTrackingNextBtn" type="button">下一张</button>
+            </div>
+            <div class="field checkbox-field">
+              <label><input id="motionTrackingAllowErrors" type="checkbox" /> 允许带异常写入</label>
+            </div>
+            <div id="motionTrackingStatus" class="motion-track-status" role="status">尚未选择图片组</div>
+            <div class="button-row">
+              <button id="motionTrackingConfirm" class="primary" type="button" disabled>写入当前动作</button>
+              <button id="motionTrackingCancel" type="button" disabled>取消临时结果</button>
+            </div>
+          </section>
         </aside>
 
         <section class="stage-wrap">
           <canvas id="stage" draggable="false"></canvas>
+          <canvas id="motionReferenceOverlay" aria-label="可拖动缩放的参考图片叠层" hidden></canvas>
           <div class="stage-hint">
             节点移动：拖拽关节圆点，沿父骨骼方向会拉伸/缩短父骨骼并带动相连子链；骨骼移动：拖拽骨骼段会平移当前骨骼和子骨骼。
           </div>
@@ -1043,6 +1169,17 @@
               <button id="resetToBindPoseBtn" type="button">回到绑定姿势</button>
               <button id="autoBindUnboundBonesBtn" type="button">自动绑定未绑骨骼</button>
             </div>
+            <div class="field full">
+              <label for="pieceParentSelect">物块父级</label>
+              <select id="pieceParentSelect"></select>
+            </div>
+            <div class="field full">
+              <label for="pieceBoneSelect">当前物块的骨骼（已绑定的标记 ✓）</label>
+              <select id="pieceBoneSelect"></select>
+            </div>
+            <div class="button-row">
+              <button id="togglePieceBoneBindingBtn" type="button">绑定 / 解除绑定</button>
+            </div>
           </section>
           <section class="panel-section">
             <div class="panel-title">工程 JSON</div>
@@ -1163,10 +1300,15 @@
         selectedPieceNodeId: null,
         bindingBoneTool: null,
         pendingFreeBoneStart: null,
+        pendingBoneParent: null,
         workspaceMode: "animation",
-        editMode: "node",
+        editMode: "ragdoll",
         bindingDragMode: "node",
         renderMode: "texture",
+        motionInteractionMode: "image",
+        motionReferenceSpineTransform: null,
+        showNodeSegmentationView: false,
+        showNodeLabels: true,
         showSkeletonOverlay: false,
         showSpecialAnchorBones: false,
         keyframeSource: "previous",
@@ -1179,6 +1321,10 @@
         slashFxVisibilityTracks: {},
         slashFxParentTracks: {},
         slashFxActionHiddenMap: {},
+        motionTrackingSession: null,
+        motionTrackingPreview: null,
+        motionTrackingCandidates: [],
+        motionTrackingRegistration: null,
         customImages: {},
         imageCleanup: {
           enabled: true,
@@ -1436,6 +1582,9 @@
         captureBindPoseBtn: document.getElementById("captureBindPoseBtn"),
         resetToBindPoseBtn: document.getElementById("resetToBindPoseBtn"),
         autoBindUnboundBonesBtn: document.getElementById("autoBindUnboundBonesBtn"),
+        pieceParentSelect: document.getElementById("pieceParentSelect"),
+        pieceBoneSelect: document.getElementById("pieceBoneSelect"),
+        togglePieceBoneBindingBtn: document.getElementById("togglePieceBoneBindingBtn"),
         pieceXInput: document.getElementById("pieceXInput"),
         pieceYInput: document.getElementById("pieceYInput"),
         pieceScaleInput: document.getElementById("pieceScaleInput"),
@@ -1467,10 +1616,13 @@
         swordsmanFeatureGroup: document.getElementById("swordsmanFeatureGroup"),
         archerFeatureGroup: document.getElementById("archerFeatureGroup"),
         viewToggleBtn: document.getElementById("viewToggleBtn"),
+        motionInteractionModeBtn: document.getElementById("motionInteractionModeBtn"),
+        nodeSegmentationViewBtn: document.getElementById("nodeSegmentationViewBtn"),
         skeletonOverlayBtn: document.getElementById("skeletonOverlayBtn"),
         specialAnchorToggleBtn: document.getElementById("specialAnchorToggleBtn"),
         newProjectBtn: document.getElementById("newProjectBtn"),
-        nodeModeBtn: document.getElementById("nodeModeBtn"),
+        ragdollModeBtn: document.getElementById("ragdollModeBtn"),
+        gridModeBtn: document.getElementById("gridModeBtn"),
         boneModeBtn: document.getElementById("boneModeBtn"),
         stretchModeBtn: document.getElementById("stretchModeBtn"),
         bindingNodeModeBtn: document.getElementById("bindingNodeModeBtn"),
@@ -1478,7 +1630,531 @@
         bindingBoneModeBtn: document.getElementById("bindingBoneModeBtn"),
         bindingStretchModeBtn: document.getElementById("bindingStretchModeBtn"),
         toast: document.getElementById("toast"),
+        motionTrackingInput: document.getElementById("motionTrackingInput"),
+        motionReferenceOverlay: document.getElementById("motionReferenceOverlay"),
+        motionTrackingStart: document.getElementById("motionTrackingStart"),
+        motionTrackingScale: document.getElementById("motionTrackingScale"),
+        motionTrackingOffsetX: document.getElementById("motionTrackingOffsetX"),
+        motionTrackingOffsetY: document.getElementById("motionTrackingOffsetY"),
+        motionTrackingStartBtn: document.getElementById("motionTrackingStartBtn"),
+        motionTrackingPrevBtn: document.getElementById("motionTrackingPrevBtn"),
+        motionTrackingNextBtn: document.getElementById("motionTrackingNextBtn"),
+        motionTrackingAllowErrors: document.getElementById("motionTrackingAllowErrors"),
+        motionTrackingFrameList: document.getElementById("motionTrackingFrameList"),
+        motionTrackingOpacity: document.getElementById("motionTrackingOpacity"),
+        motionTrackingStatus: document.getElementById("motionTrackingStatus"),
+        motionTrackingConfirm: document.getElementById("motionTrackingConfirm"),
+        motionTrackingCancel: document.getElementById("motionTrackingCancel"),
       };
+
+      let motionTrackerApi = null;
+      let motionSolverApi = null;
+      let motionSessionApi = null;
+      let nodeSegmentationColors = new Map();
+
+      function motionStatus(message, kind = "") {
+        if (!el.motionTrackingStatus) return;
+        el.motionTrackingStatus.textContent = message;
+        el.motionTrackingStatus.className = `motion-track-status ${kind}`;
+      }
+
+      function motionErrorLabel(error) {
+        const labels = {
+          unrecognized: "未识别",
+          "low-confidence": "低置信",
+          lost: "跟丢",
+          "geometry-error": "几何不成立",
+        };
+        return labels[error?.status] || error?.status || "未知异常";
+      }
+
+      function motionBoneNodes() {
+        return state.nodes.filter((node) => !node.attachment && node.visible !== false && isNodeVisibleAtFrame(node, state.currentFrame));
+      }
+
+      async function readMotionImage(file) {
+        const url = URL.createObjectURL(file);
+        const bitmap = await createImageBitmap(file);
+        return { name: file.name, url, bitmap, width: bitmap.width, height: bitmap.height };
+      }
+
+      function motionImagePixels(bitmap) {
+        const canvas = document.createElement("canvas");
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        context.drawImage(bitmap, 0, 0);
+        return context.getImageData(0, 0, bitmap.width, bitmap.height);
+      }
+
+      function motionImageToWorld(point) {
+        const scale = Number(el.motionTrackingScale.value) || 1;
+        const view = state.stageView;
+        return {
+          x: (point.x * scale + (Number(el.motionTrackingOffsetX.value) || 0) - view.x) / view.zoom,
+          y: (point.y * scale + (Number(el.motionTrackingOffsetY.value) || 0) - view.y) / view.zoom,
+        };
+      }
+
+      function motionWorldToImage(point) {
+        const scale = Number(el.motionTrackingScale.value) || 1;
+        const view = state.stageView;
+        return {
+          x: ((point.x * view.zoom + view.x) - (Number(el.motionTrackingOffsetX.value) || 0)) / scale,
+          y: ((point.y * view.zoom + view.y) - (Number(el.motionTrackingOffsetY.value) || 0)) / scale,
+        };
+      }
+
+      function motionMapFirstFrame(candidates, bones, matches = []) {
+        const points = {};
+        for (const match of matches) {
+          const bone = bones.find((item) => item.id === match.nodeId) || bones[match.targetIndex];
+          const candidate = candidates[match.sourceIndex];
+          if (bone && candidate) points[bone.id] = { ...candidate, id: bone.id };
+        }
+        return points;
+      }
+
+      function motionJointGroups(bones, frame) {
+        const endpointRecords = [];
+        const endpointIndex = new Map();
+        const parent = [];
+        const rootOf = (index) => {
+          let root = index;
+          while (parent[root] !== root) root = parent[root];
+          while (parent[index] !== index) { const next = parent[index]; parent[index] = root; index = next; }
+          return root;
+        };
+        const join = (a, b) => { const rootA = rootOf(a), rootB = rootOf(b); if (rootA !== rootB) parent[rootB] = rootA; };
+        for (const bone of bones) {
+          const pose = worldPose(bone, frame);
+          const startIndex = endpointRecords.length;
+          endpointRecords.push({ nodeId: bone.id, endpoint: "start", x: pose.worldX, y: pose.worldY });
+          parent.push(startIndex);
+          endpointIndex.set(`${bone.id}:start`, startIndex);
+          const tip = endPoint(pose);
+          const endIndex = endpointRecords.length;
+          endpointRecords.push({ nodeId: bone.id, endpoint: "end", x: tip.x, y: tip.y });
+          parent.push(endIndex);
+          endpointIndex.set(`${bone.id}:end`, endIndex);
+        }
+        const boneById = new Map(bones.map((bone) => [bone.id, bone]));
+        for (const bone of bones) {
+          const parentBone = bone.parentId ? boneById.get(bone.parentId) : null;
+          if (!parentBone || bone.parentEndpoint === "start" || Math.abs(Number(bone.x) || 0) > 0.001 || Math.abs(Number(bone.y) || 0) > 0.001) continue;
+          const parentEndpoint = bone.parentEndpoint === "start" ? "start" : "end";
+          join(endpointIndex.get(`${parentBone.id}:${parentEndpoint}`), endpointIndex.get(`${bone.id}:start`));
+        }
+        const buckets = new Map();
+        endpointRecords.forEach((record, index) => {
+          const root = rootOf(index);
+          if (!buckets.has(root)) buckets.set(root, []);
+          buckets.get(root).push(record);
+        });
+        return [...buckets.values()].map((members, index) => ({
+          id: `joint:${index}`,
+          worldX: members.reduce((sum, member) => sum + member.x, 0) / members.length,
+          worldY: members.reduce((sum, member) => sum + member.y, 0) / members.length,
+          members,
+        }));
+      }
+
+      function motionJointTargets(tracked, groups) {
+        const targets = {};
+        for (const group of groups) {
+          const point = tracked.points[group.id];
+          if (!point) continue;
+          const world = motionImageToWorld(point);
+          for (const member of group.members) {
+            targets[member.nodeId] ||= {};
+            targets[member.nodeId][member.endpoint] = world;
+          }
+        }
+        return targets;
+      }
+
+      function updateMotionTrackingAssignments() {
+        const registration = state.motionTrackingRegistration;
+        const frame = state.motionTrackingSession?.frames?.[0];
+        if (!registration || !frame) return;
+        const bones = motionBoneNodes();
+        const targets = bones.map((bone) => {
+          const pose = worldPose(bone, frame.frame);
+          return { id: bone.id, x: pose.worldX * state.stageView.zoom + state.stageView.x, y: pose.worldY * state.stageView.zoom + state.stageView.y };
+        });
+        const scale = Number(el.motionTrackingScale.value) || 1;
+        const offsetX = Number(el.motionTrackingOffsetX.value) || 0;
+        const offsetY = Number(el.motionTrackingOffsetY.value) || 0;
+        const maxDistance = Math.max(14, Math.min(el.stage.clientWidth, el.stage.clientHeight) * 0.07);
+        const edges = [];
+        targets.forEach((target, targetIndex) => state.motionTrackingCandidates.forEach((candidate, sourceIndex) => {
+          edges.push({ targetIndex, sourceIndex, nodeId: target.id, distance: Math.hypot(candidate.x * scale + offsetX - target.x, candidate.y * scale + offsetY - target.y) });
+        }));
+        edges.sort((a, b) => a.distance - b.distance);
+        const usedNodes = new Set(), usedCandidates = new Set(), assignments = [];
+        for (const edge of edges) {
+          if (edge.distance > maxDistance || usedNodes.has(edge.nodeId) || usedCandidates.has(edge.sourceIndex)) continue;
+          usedNodes.add(edge.nodeId);
+          usedCandidates.add(edge.sourceIndex);
+          assignments.push(edge);
+        }
+        registration.assignments = assignments;
+        registration.nodeIds = [...usedNodes];
+      }
+
+      function renderMotionFrameList() {
+        const session = state.motionTrackingSession;
+        el.motionTrackingFrameList.replaceChildren();
+        if (!session?.frames?.length) return;
+        for (const item of session.frames) {
+          const result = session.results?.find((entry) => entry.imageIndex === item.imageIndex);
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = `motion-frame-row${result?.errors?.length ? " error" : ""}`;
+          const name = document.createElement("span");
+          name.textContent = item.image.name;
+          const frame = document.createElement("span");
+          frame.textContent = `帧 ${item.frame + 1}`;
+          const status = document.createElement("span");
+          status.textContent = !result ? "待跟踪" : `${result.trackingStats?.tracked || 0}/${result.trackingStats?.boneCount || 0} 点 · 异常 ${result.errors?.length || 0}`;
+          row.append(name, frame, status);
+          row.addEventListener("click", () => showMotionTrackingFrame(item.imageIndex));
+          el.motionTrackingFrameList.append(row);
+        }
+      }
+
+      function drawMotionReferenceOverlay() {
+        const session = state.motionTrackingSession;
+        if (!session?.frames?.length) return;
+        const index = state.motionTrackingPreview?.index || 0;
+        const frame = session.frames[index];
+        const result = session.results?.find((entry) => entry.imageIndex === frame.imageIndex);
+        const errors = new Set((result?.errors || []).map((error) => error.nodeId));
+        const mappedNodes = new Set(state.motionTrackingRegistration?.nodeIds || []);
+        motionBoneNodes().filter((node) => !mappedNodes.has(node.id) || errors.has(node.id)).forEach((node) => {
+          const pose = worldPose(node);
+          ctx.beginPath();
+          ctx.arc(pose.worldX, pose.worldY, screenLengthToWorld(9), 0, Math.PI * 2);
+          ctx.lineWidth = screenLengthToWorld(3);
+          ctx.strokeStyle = "#ef5350";
+          ctx.stroke();
+        });
+      }
+
+      function drawMotionReferenceImage() {
+        const overlay = el.motionReferenceOverlay;
+        const overlayContext = overlay.getContext("2d");
+        overlayContext.setTransform(1, 0, 0, 1, 0, 0);
+        overlayContext.clearRect(0, 0, overlay.width, overlay.height);
+        const session = state.motionTrackingSession;
+        if (!session?.frames?.length) { overlay.hidden = true; overlay.style.pointerEvents = "none"; return; }
+        overlay.hidden = false;
+        overlay.style.pointerEvents = state.motionInteractionMode === "image" ? "auto" : "none";
+        overlay.style.cursor = state.motionInteractionMode === "image" ? "move" : "default";
+        const frame = session.frames[state.motionTrackingPreview?.index || 0];
+        const dpr = window.devicePixelRatio || 1;
+        let scale = (Number(el.motionTrackingScale.value) || 1) * dpr;
+        let x = (Number(el.motionTrackingOffsetX.value) || 0) * dpr;
+        let y = (Number(el.motionTrackingOffsetY.value) || 0) * dpr;
+        if (state.motionInteractionMode === "spine" && state.motionReferenceSpineTransform) {
+          const view = state.stageView || { zoom: 1, x: 0, y: 0 };
+          scale = state.motionReferenceSpineTransform.scale * view.zoom * dpr;
+          x = (state.motionReferenceSpineTransform.x * view.zoom + view.x) * dpr;
+          y = (state.motionReferenceSpineTransform.y * view.zoom + view.y) * dpr;
+        }
+        overlayContext.globalAlpha = Number(el.motionTrackingOpacity.value) || 0.45;
+        overlayContext.drawImage(frame.image.bitmap, x, y, frame.image.width * scale, frame.image.height * scale);
+        overlayContext.globalAlpha = 1;
+      }
+
+      function captureMotionReferenceSpineTransform() {
+        const view = state.stageView || { zoom: 1, x: 0, y: 0 };
+        const zoom = Math.max(0.0001, Number(view.zoom) || 1);
+        state.motionReferenceSpineTransform = {
+          x: ((Number(el.motionTrackingOffsetX.value) || 0) - view.x) / zoom,
+          y: ((Number(el.motionTrackingOffsetY.value) || 0) - view.y) / zoom,
+          scale: (Number(el.motionTrackingScale.value) || 1) / zoom,
+        };
+      }
+
+      function restoreMotionReferenceScreenTransform() {
+        const transform = state.motionReferenceSpineTransform;
+        if (!transform) return;
+        const view = state.stageView || { zoom: 1, x: 0, y: 0 };
+        el.motionTrackingOffsetX.value = String(transform.x * view.zoom + view.x);
+        el.motionTrackingOffsetY.value = String(transform.y * view.zoom + view.y);
+        el.motionTrackingScale.value = String(transform.scale * view.zoom);
+      }
+
+      function syncMotionReferenceInteractionMode(nextMode) {
+        if (state.motionInteractionMode === nextMode) return;
+        if (nextMode === "spine") captureMotionReferenceSpineTransform();
+        if (nextMode === "image") restoreMotionReferenceScreenTransform();
+        state.motionInteractionMode = nextMode;
+      }
+
+      async function prepareMotionImages() {
+        const files = [...(el.motionTrackingInput.files || [])];
+        if (!files.length) {
+          state.motionTrackingSession = null;
+          state.motionTrackingRegistration = null;
+          el.motionTrackingFrameList.replaceChildren();
+          renderAll();
+          return motionStatus("请一次多选整组图片；按文件名顺序生成连续帧", "error");
+        }
+        const images = await Promise.all(files.map(readMotionImage));
+        const startFrame = Math.max(0, (Number(el.motionTrackingStart.value) || state.currentFrame + 1) - 1);
+        state.motionTrackingSession = motionSessionApi.createTrackingSession({ startFrame, fps: state.fps, duration: state.duration, images });
+        state.motionTrackingRegistration = null;
+        state.motionTrackingPreview = { index: 0 };
+        state.currentFrame = startFrame;
+        renderAll();
+        const first = state.motionTrackingSession.frames[0].image;
+        const pixels = motionImagePixels(first.bitmap);
+        const candidates = motionTrackerApi.detectGreenMarkers(pixels.data, pixels.width, pixels.height).candidates;
+        state.motionTrackingCandidates = candidates;
+        const bones = motionBoneNodes();
+        let alignmentError = null;
+        try {
+          const targetPixels = ctx.getImageData(0, 0, el.stage.width, el.stage.height);
+          const registration = motionTrackerApi.fitImageFeatureTransform(pixels.data, pixels.width, pixels.height, targetPixels.data, targetPixels.width, targetPixels.height);
+          const dpr = window.devicePixelRatio || 1;
+          const screenScale = registration.scale / dpr;
+          const offsetX = registration.offsetX / dpr;
+          const offsetY = registration.offsetY / dpr;
+          el.motionTrackingScale.value = screenScale.toFixed(4);
+          el.motionTrackingOffsetX.value = offsetX.toFixed(2);
+          el.motionTrackingOffsetY.value = offsetY.toFixed(2);
+          state.motionTrackingRegistration = { ...registration, assignments: [], nodeIds: [] };
+          updateMotionTrackingAssignments();
+        } catch (error) {
+          alignmentError = error;
+          state.motionTrackingRegistration = null;
+        }
+        renderMotionFrameList();
+        renderAll();
+        const registration = state.motionTrackingRegistration;
+        if (!registration) {
+          motionStatus(`整图自动对齐失败：${alignmentError?.message || "没有得到有效拟合结果"}`, "error");
+        } else {
+          const uncertain = registration.inliers < 10 || registration.inlierRatio < 0.25;
+          motionStatus(`${images.length} 张图片已载入；图像特征匹配 ${registration.matches} 个、一致 ${registration.inliers} 个，整图对齐完成${uncertain ? "（对齐可信度偏低，请检查叠图）" : ""}`, uncertain ? "error" : "ok");
+        }
+      }
+
+      async function runMotionTracking() {
+        if (!motionTrackerApi || !motionSolverApi || !motionSessionApi) {
+          motionStatus("跟踪模块仍在加载，请稍后再试", "error");
+          return;
+        }
+        if (!state.motionTrackingSession?.frames?.length) {
+          motionStatus("请先选择图片组", "error");
+          return;
+        }
+        el.motionTrackingConfirm.disabled = true;
+        let session = state.motionTrackingSession;
+        const bones = motionBoneNodes();
+        if (!bones.length) {
+          motionStatus("当前项目没有可跟踪骨骼", "error");
+          return;
+        }
+        const referencePoseMap = Object.fromEntries(bones.map((bone) => [bone.id, getLocalPose(bone, session.startFrame)]));
+        const jointGroups = motionJointGroups(bones, session.startFrame);
+        let previous = null;
+        const registration = state.motionTrackingRegistration;
+        if (!registration) {
+          motionStatus("整图自动对齐未完成，无法开始跟踪", "error");
+          return;
+        }
+        const referenceImageData = motionImagePixels(session.frames[0].image.bitmap);
+        let previousImageData = referenceImageData;
+        let previousImageWidth = session.frames[0].image.width;
+        let previousImageHeight = session.frames[0].image.height;
+        for (let index = 0; index < session.frames.length; index += 1) {
+          const item = session.frames[index];
+          motionStatus(`正在处理 ${index + 1}/${session.frames.length} 张图片：${item.image.name}`, "ok");
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          const imageData = motionImagePixels(item.image.bitmap);
+          const detected = index === 0
+            ? motionTrackerApi.detectGreenMarkers(imageData.data, imageData.width, imageData.height)
+            : null;
+          let tracked;
+          if (!previous) {
+            const firstPoints = Object.fromEntries(jointGroups.map((group) => {
+              const pose = { worldX: group.worldX, worldY: group.worldY };
+              const imagePoint = motionWorldToImage({ x: pose.worldX, y: pose.worldY });
+              return [group.id, { ...imagePoint, id: group.id, referenceX: imagePoint.x, referenceY: imagePoint.y, confidence: 1 }];
+            }));
+            tracked = { points: firstPoints, statusByPoint: Object.fromEntries(Object.keys(firstPoints).map((id) => [id, "tracked"])), missingCounts: {} };
+          } else {
+            const groupTracked = motionTrackerApi.trackImageFeaturePatches(
+              referenceImageData.data,
+              referenceImageData.width,
+              referenceImageData.height,
+              imageData.data,
+              imageData.width,
+              imageData.height,
+              Object.fromEntries(jointGroups.map((group) => [group.id, previous.points[group.id]]).filter(([, point]) => point)),
+              {
+                searchRadius: Math.max(24, Math.min(imageData.width, imageData.height) * 0.08),
+                patchRadius: Math.max(7, Math.min(14, Math.round(Math.min(imageData.width, imageData.height) * 0.012))),
+                referenceRadius: Math.max(36, Math.round(Math.min(imageData.width, imageData.height) * 0.05)),
+                minimumScore: 0.45,
+                multiscale: true,
+                templateFromCurrent: false,
+              },
+            );
+            tracked = groupTracked;
+          }
+          const jointTargets = motionJointTargets(tracked, jointGroups);
+          const solved = index === 0
+            ? {
+                poses: Object.fromEntries(bones.map((bone) => [bone.id, { ...referencePoseMap[bone.id] }])),
+                diagnostics: Object.fromEntries(bones.map((bone) => [bone.id, { status: "tracked", jump: 0 }])),
+              }
+            : motionSolverApi.solveSkeletonFromJoints(bones, jointTargets, referencePoseMap);
+          const errors = Object.entries(solved.diagnostics).filter(([, diagnostic]) => diagnostic.status !== "tracked").map(([nodeId, diagnostic]) => ({ nodeId, status: diagnostic.status }));
+          for (const group of jointGroups) {
+            const status = tracked.statusByPoint?.[group.id];
+            if (status && status !== "tracked") for (const nodeId of new Set(group.members.map((member) => member.nodeId))) {
+              if (!errors.some((error) => error.nodeId === nodeId)) errors.push({ nodeId, status });
+            }
+          }
+          const nodePoses = Object.fromEntries(Object.entries(solved.poses).map(([nodeId, pose]) => [nodeId, { ...pose, frame: item.frame }]));
+          const missingPoints = Object.fromEntries(errors.map(({ nodeId }) => {
+            const pose = worldPose(bones.find((bone) => bone.id === nodeId), item.frame);
+            return [nodeId, motionWorldToImage({ x: pose.worldX, y: pose.worldY })];
+          }));
+          const result = {
+            imageIndex: item.imageIndex,
+            nodePoses,
+            points: Object.fromEntries(jointGroups.flatMap((group) => group.members.map((member) => [member.nodeId, tracked.points[group.id]]).filter(([, point]) => point))),
+            missingPoints,
+            trackingStats: { candidates: index === 0 ? detected.candidates.length : null, tracked: Object.keys(tracked.points).length, boneCount: jointGroups.length, mode: index === 0 ? "首帧绑定" : "固定首帧特征跟踪" },
+            errors,
+            status: errors.length ? "partial" : "ready",
+          };
+          session = motionSessionApi.addFrameResult(session, result);
+          state.motionTrackingSession = session;
+          renderMotionFrameList();
+          previous = tracked;
+          previousImageData = imageData;
+          previousImageWidth = imageData.width;
+          previousImageHeight = imageData.height;
+          motionStatus(`已处理 ${index + 1}/${session.frames.length} 张图片：${index === 0 ? `首帧点 ${detected.candidates.length}` : "固定首帧特征跟踪"}，跟踪 ${Object.keys(tracked.points).length}/${bones.length}，异常 ${errors.length}`, errors.length ? "error" : "ok");
+        }
+        state.motionTrackingPreview = { index: 0 };
+        el.motionTrackingConfirm.disabled = session.results.length !== session.frames.length;
+        el.motionTrackingCancel.disabled = false;
+        showMotionTrackingFrame(0);
+      }
+
+      function showMotionTrackingFrame(index) {
+        const session = state.motionTrackingSession;
+        if (!session?.frames?.length) return;
+        const max = session.frames.length - 1;
+        const nextIndex = Math.max(0, Math.min(max, Number(index) || 0));
+        state.motionTrackingPreview = { index: nextIndex };
+        const item = session.frames[nextIndex];
+        const result = session.results?.find((entry) => entry.imageIndex === item.imageIndex);
+        const errors = result?.errors?.length || 0;
+        const stats = result?.trackingStats;
+        motionStatus(`第 ${nextIndex + 1}/${session.frames.length} 张，写入帧 ${item.frame + 1}${stats ? `，跟踪 ${stats.tracked}/${stats.boneCount}` : ""}${errors ? `，红色异常 ${errors} 个` : ""}`, errors ? "error" : "ok");
+        state.currentFrame = item.frame;
+        renderAll();
+        renderMotionFrameList();
+      }
+
+      function confirmMotionTracking() {
+        const session = state.motionTrackingSession;
+        const action = selectedAction();
+        if (!session || !action) return motionStatus("没有可写入的临时结果或当前动作", "error");
+        if (session.results.length !== session.frames.length) return motionStatus(`仅完成 ${session.results.length}/${session.frames.length} 张图片，不能写入`, "error");
+        try {
+          const patch = motionSessionApi.buildTimelinePatch(session, projectData(), action.id, { allowErrors: el.motionTrackingAllowErrors.checked });
+          state.timelines = patch.topLevelTimelines;
+          action.timelines = patch.actionTimelines;
+          renderAll();
+          motionStatus(`已写入 ${session.results.length} 张图片的关键帧`, "ok");
+          el.motionTrackingConfirm.disabled = true;
+        } catch (error) {
+          motionStatus(error.message, "error");
+        }
+      }
+
+      function cancelMotionTracking() {
+        state.motionTrackingSession = null;
+        state.motionTrackingPreview = null;
+        state.motionTrackingRegistration = null;
+        state.motionTrackingCandidates = [];
+        el.motionTrackingInput.value = "";
+        el.motionTrackingFrameList.replaceChildren();
+        el.motionTrackingConfirm.disabled = true;
+        el.motionTrackingCancel.disabled = true;
+        renderAll();
+        motionStatus("已取消临时结果");
+      }
+
+      async function initMotionTracking() {
+        [motionTrackerApi, motionSolverApi, motionSessionApi] = await Promise.all([
+          import("./spine-motion-tracker.js"),
+          import("./spine-motion-solver.js"),
+          import("./spine-motion-session.js"),
+        ]);
+        el.motionTrackingStart.value = Math.round(state.currentFrame) + 1;
+        el.motionTrackingInput.addEventListener("change", () => prepareMotionImages().catch((error) => motionStatus(`读取图片失败：${error.message}`, "error")));
+        const overlay = el.motionReferenceOverlay;
+        let imageDrag = null;
+        overlay.addEventListener("pointerdown", (event) => {
+          if (state.motionInteractionMode !== "image" || !state.motionTrackingSession?.frames?.length) return;
+          imageDrag = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, offsetX: Number(el.motionTrackingOffsetX.value) || 0, offsetY: Number(el.motionTrackingOffsetY.value) || 0 };
+          overlay.setPointerCapture(event.pointerId);
+        });
+        overlay.addEventListener("pointermove", (event) => {
+          if (state.motionInteractionMode !== "image" || !imageDrag || event.pointerId !== imageDrag.pointerId) return;
+          el.motionTrackingOffsetX.value = String(imageDrag.offsetX + event.clientX - imageDrag.x);
+          el.motionTrackingOffsetY.value = String(imageDrag.offsetY + event.clientY - imageDrag.y);
+          updateMotionTrackingAssignments();
+          drawMotionReferenceImage();
+        });
+        const finishImageDrag = () => { imageDrag = null; };
+        overlay.addEventListener("pointerup", finishImageDrag);
+        overlay.addEventListener("pointercancel", finishImageDrag);
+        overlay.addEventListener("wheel", (event) => {
+          if (state.motionInteractionMode !== "image" || !state.motionTrackingSession?.frames?.length) return;
+          event.preventDefault();
+          const rect = overlay.getBoundingClientRect();
+          const x = event.clientX - rect.left, y = event.clientY - rect.top;
+          const oldScale = Number(el.motionTrackingScale.value) || 1;
+          const nextScale = Math.max(0.02, Math.min(8, oldScale * Math.exp(-event.deltaY * 0.001)));
+          const ratio = nextScale / oldScale;
+          el.motionTrackingOffsetX.value = String(x - (x - (Number(el.motionTrackingOffsetX.value) || 0)) * ratio);
+          el.motionTrackingOffsetY.value = String(y - (y - (Number(el.motionTrackingOffsetY.value) || 0)) * ratio);
+          el.motionTrackingScale.value = String(nextScale);
+          updateMotionTrackingAssignments();
+          drawMotionReferenceImage();
+        }, { passive: false });
+        [el.motionTrackingScale, el.motionTrackingOffsetX, el.motionTrackingOffsetY].forEach((input) => input.addEventListener("input", () => {
+          if (state.motionInteractionMode === "spine") captureMotionReferenceSpineTransform();
+          updateMotionTrackingAssignments();
+          drawMotionReferenceImage();
+        }));
+        el.motionTrackingOpacity.addEventListener("input", drawMotionReferenceImage);
+        el.motionTrackingStartBtn.addEventListener("click", async () => {
+          el.motionTrackingStartBtn.disabled = true;
+          try {
+            await runMotionTracking();
+          } catch (error) {
+            motionStatus(`跟踪失败：${error.message}`, "error");
+          } finally {
+            el.motionTrackingStartBtn.disabled = false;
+          }
+        });
+        el.motionTrackingPrevBtn.addEventListener("click", () => showMotionTrackingFrame((state.motionTrackingPreview?.index || 0) - 1));
+        el.motionTrackingNextBtn.addEventListener("click", () => showMotionTrackingFrame((state.motionTrackingPreview?.index || 0) + 1));
+        el.motionTrackingConfirm.addEventListener("click", confirmMotionTracking);
+        el.motionTrackingCancel.addEventListener("click", cancelMotionTracking);
+      }
 
       const ctx = el.stage.getContext("2d");
       let drag = null;
@@ -1487,6 +2163,7 @@
       let drawAlphaMultiplier = 1;
       let ignorePoseOverrides = false;
       let actionAutosavePaused = false;
+      const imageVisibleBoundsCache = new WeakMap();
       const poseOverrides = new Map();
       const dynamicScarves = new Map();
       const warriorImages = loadWarriorImages();
@@ -1611,6 +2288,7 @@
       function setWarriorImageSource(id, src) {
         const image = warriorImages[id] || new Image();
         image.onload = drawStage;
+        imageVisibleBoundsCache.delete(image);
         image.src = src;
         warriorImages[id] = image;
         return image;
@@ -1687,6 +2365,70 @@
         const context = canvas.getContext("2d", { willReadFrequently: true });
         context.drawImage(image, 0, 0);
         return context.getImageData(0, 0, canvas.width, canvas.height);
+      }
+
+      // Cache per loaded image; every grid is still expressed in the original image coordinates.
+      function imageMeshBounds(image) {
+        const width = image.width || image.naturalWidth || 1;
+        const height = image.height || image.naturalHeight || 1;
+        const fallback = { left: 0, top: 0, right: width, bottom: height };
+        if (image.complete === false || !(image.naturalWidth || image.width) || !(image.naturalHeight || image.height)) return fallback;
+        const key = image.currentSrc || image.src || "";
+        const previous = imageVisibleBoundsCache.get(image);
+        if (previous && previous.key === key && previous.width === width && previous.height === height) return previous.bounds;
+        let bounds = fallback;
+        let rowBounds = null;
+        try {
+          const pixels = imageToImageData(image);
+          let left = pixels.width, top = pixels.height, right = -1, bottom = -1;
+          rowBounds = Array.from({ length: pixels.height }, () => ({ left: pixels.width, right: -1 }));
+          for (let y = 0; y < pixels.height; y += 1) {
+            for (let x = 0; x < pixels.width; x += 1) {
+              if (pixels.data[(y * pixels.width + x) * 4 + 3] === 0) continue;
+              left = Math.min(left, x); top = Math.min(top, y);
+              right = Math.max(right, x + 1); bottom = Math.max(bottom, y + 1);
+              rowBounds[y].left = Math.min(rowBounds[y].left, x);
+              rowBounds[y].right = Math.max(rowBounds[y].right, x + 1);
+            }
+          }
+          if (right > left && bottom > top) {
+            bounds = { left: left * width / pixels.width, top: top * height / pixels.height, right: right * width / pixels.width, bottom: bottom * height / pixels.height };
+          }
+        } catch (error) {
+          // Cross-origin or unreadable images retain the old full-image mesh.
+        }
+        imageVisibleBoundsCache.set(image, { key, width, height, bounds, rowBounds });
+        return bounds;
+      }
+
+      function imageMeshRowBounds(image, bounds, rows) {
+        if (!bounds || rows < 1) return [];
+        const cached = imageVisibleBoundsCache.get(image);
+        const spans = cached?.rowBounds;
+        if (!spans) {
+          return Array.from({ length: rows + 1 }, (_, row) => ({
+            y: bounds.top + ((bounds.bottom - bounds.top) * row) / rows,
+            left: bounds.left,
+            right: bounds.right,
+          }));
+        }
+        const visibleRows = [];
+        for (let y = 0; y < spans.length; y += 1) {
+          if (spans[y].right > spans[y].left) visibleRows.push(y);
+        }
+        if (!visibleRows.length) return [];
+        return Array.from({ length: rows + 1 }, (_, row) => {
+          const targetY = bounds.top + ((bounds.bottom - bounds.top) * row) / rows;
+          let nearest = visibleRows[0];
+          for (const y of visibleRows) {
+            if (Math.abs(y - targetY) < Math.abs(nearest - targetY)) nearest = y;
+          }
+          return {
+            y: row === rows ? bounds.bottom : row === 0 ? bounds.top : targetY,
+            left: spans[nearest].left * image.width / spans.length,
+            right: spans[nearest].right * image.width / spans.length,
+          };
+        });
       }
 
       function imageDataToImage(imageData) {
@@ -4267,8 +5009,12 @@
         return node?.role === "cavalry-horse-head-anchor";
       }
 
+      function isEditableBoneNode(node) {
+        return Boolean(node && node.role !== "piece");
+      }
+
       function isCanvasVisibleNode(node, frame = state.currentFrame) {
-        if (!isNodeVisibleAtFrame(node, frame)) return false;
+        if (!isEditableBoneNode(node) || !isNodeVisibleAtFrame(node, frame)) return false;
         if (isSpecialAnchorNode(node) && !state.showSpecialAnchorBones) return false;
         return true;
       }
@@ -4281,6 +5027,12 @@
         let diff = ((b - a + 180) % 360) - 180;
         if (diff < -180) diff += 360;
         return a + diff * t;
+      }
+
+      function boneParentAnchor(node, parentPose) {
+        return node?.parentEndpoint === "start"
+          ? { x: parentPose.worldX, y: parentPose.worldY }
+          : endPoint(parentPose);
       }
 
       function worldPose(node, frame = state.currentFrame, seen = new Set()) {
@@ -4310,7 +5062,7 @@
           };
         }
         const p = worldPose(parent, frame, seen);
-        const anchor = endPoint(p);
+        const anchor = boneParentAnchor(node, p);
         const worldRotation = p.worldRotation + local.rotation;
         const worldScaleX = p.worldScaleX * local.scaleX;
         const worldScaleY = p.worldScaleY * local.scaleY;
@@ -4420,7 +5172,7 @@
           };
         }
         const p = restWorldPose(parent, seen);
-        const anchor = endPoint(p);
+        const anchor = boneParentAnchor(node, p);
         const rad = (p.worldRotation * Math.PI) / 180;
         const px = local.x * p.worldScaleX;
         const py = local.y * p.worldScaleY;
@@ -4449,8 +5201,34 @@
         const dpr = window.devicePixelRatio || 1;
         el.stage.width = Math.max(1, Math.floor(rect.width * dpr));
         el.stage.height = Math.max(1, Math.floor(rect.height * dpr));
+        el.motionReferenceOverlay.width = el.stage.width;
+        el.motionReferenceOverlay.height = el.stage.height;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         drawStage();
+        drawMotionReferenceImage();
+      }
+
+      function fitStageViewToContent() {
+        const width = el.stage.clientWidth;
+        const height = el.stage.clientHeight;
+        const nodes = state.nodes.filter((node) => node.visible !== false && isNodeVisibleAtFrame(node));
+        if (!width || !height || !nodes.length) return;
+        const points = nodes.flatMap((node) => {
+          const pose = worldPose(node);
+          return [{ x: pose.worldX, y: pose.worldY }, endPoint(pose)];
+        });
+        const bounds = points.reduce((result, point) => ({
+          minX: Math.min(result.minX, point.x),
+          minY: Math.min(result.minY, point.y),
+          maxX: Math.max(result.maxX, point.x),
+          maxY: Math.max(result.maxY, point.y),
+        }), { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity });
+        const contentWidth = Math.max(1, bounds.maxX - bounds.minX);
+        const contentHeight = Math.max(1, bounds.maxY - bounds.minY);
+        const zoom = clampStageZoom(Math.min(1.5, (width - 48) / contentWidth, (height - 48) / contentHeight));
+        state.stageView.zoom = zoom;
+        state.stageView.x = width / 2 - ((bounds.minX + bounds.maxX) / 2) * zoom;
+        state.stageView.y = height / 2 - ((bounds.minY + bounds.maxY) / 2) * zoom;
       }
 
       function drawStage() {
@@ -4463,9 +5241,12 @@
         drawWorldOriginMarker();
         const nodes = sortedNodes();
         drawPreviousKeyGhost(nodes);
-        if (state.renderMode === "texture") {
+        if (state.showNodeSegmentationView) {
           drawWarriorTextures();
-          if (state.showSkeletonOverlay) {
+          drawNodeSegmentationView(nodes);
+        } else if (state.renderMode === "texture") {
+          drawWarriorTextures();
+          if (state.motionTrackingSession || state.showSkeletonOverlay || (isBindingMode() && state.bindingBoneTool === "from-node")) {
             nodes.forEach((node) => drawParentLink(node));
             nodes.forEach((node) => drawBone(node, node.id === state.selectedNodeId));
           }
@@ -4477,6 +5258,7 @@
           drawSelectedPieceBinding(nodes);
         }
         drawBindingToolPreview();
+        drawMotionReferenceOverlay();
         ctx.restore();
       }
 
@@ -4513,7 +5295,7 @@
         drawAlphaMultiplier = 0.28;
         ignorePoseOverrides = true;
         ctx.save();
-        if (state.renderMode === "texture") {
+        if (state.renderMode === "texture" && !state.showNodeSegmentationView) {
           drawWarriorTextures();
           nodes.forEach((node) => drawParentLink(node));
           nodes.forEach((node) => drawBone(node, false));
@@ -4569,7 +5351,7 @@
         ctx.stroke();
 
         setDrawAlpha(1);
-        ctx.fillStyle = active ? "#ffffff" : node.color;
+        ctx.fillStyle = active ? "#ffffff" : (state.showNodeSegmentationView ? nodeSegmentationColor(node) : node.color);
         ctx.strokeStyle = active ? varColor("--accent-2") : "#00000080";
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -4577,15 +5359,65 @@
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = active ? varColor("--accent-2") : "#ffffff";
+        ctx.fillStyle = active ? varColor("--accent-2") : (state.showNodeSegmentationView ? nodeSegmentationColor(node) : "#ffffff");
         ctx.beginPath();
         ctx.arc(end.x, end.y, active ? 6 : 4, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = "#eef2f5";
-        ctx.font = "12px sans-serif";
-        ctx.fillText(bowTag ? `${node.name} [${bowTag}]` : node.name, pose.worldX + 10, pose.worldY - 8);
+        if (state.showNodeLabels) {
+          ctx.fillStyle = "#eef2f5";
+          ctx.font = "12px sans-serif";
+          ctx.fillText(bowTag ? `${node.name} [${bowTag}]` : node.name, pose.worldX + 10, pose.worldY - 8);
+        }
         ctx.restore();
+      }
+
+      const NODE_SEGMENT_COLORS = [
+        "#ef6c6c", "#f4a261", "#e9c46a", "#8ac926", "#52b788", "#2a9d8f",
+        "#48cae4", "#5e9bea", "#8d7bea", "#c77dff", "#e56b9f", "#f28482",
+      ];
+
+      function nodeSegmentationColor(node) {
+        return nodeSegmentationColors.get(node?.id) || node?.color || NODE_SEGMENT_COLORS[0];
+      }
+
+      function buildNodeSegmentationColors(nodes) {
+        const colors = new Map();
+        const depth = (node) => {
+          let value = 0;
+          let current = node;
+          const seen = new Set();
+          while (current?.parentId && byId.has(current.parentId) && !seen.has(current.id)) {
+            seen.add(current.id);
+            value += 1;
+            current = byId.get(current.parentId);
+          }
+          return value;
+        };
+        const byId = new Map(nodes.map((node) => [node.id, node]));
+        const order = [...nodes].sort((a, b) => depth(a) - depth(b) || String(a.id).localeCompare(String(b.id)));
+        for (const node of order) {
+          const usedColors = new Set();
+          if (node.parentId && colors.has(node.parentId)) usedColors.add(colors.get(node.parentId));
+          for (const child of nodes) {
+            if (child.parentId === node.id && colors.has(child.id)) usedColors.add(colors.get(child.id));
+          }
+          let hash = 2166136261;
+          for (const character of String(node.id || node.name || "node")) {
+            hash ^= character.charCodeAt(0);
+            hash = Math.imul(hash, 16777619);
+          }
+          let candidate = (hash >>> 0) % NODE_SEGMENT_COLORS.length;
+          while (usedColors.has(candidate)) candidate = (candidate + 1) % NODE_SEGMENT_COLORS.length;
+          colors.set(node.id, candidate);
+        }
+        return new Map([...colors].map(([id, index]) => [id, NODE_SEGMENT_COLORS[index]]));
+      }
+
+      function drawNodeSegmentationView(nodes) {
+        nodeSegmentationColors = buildNodeSegmentationColors(nodes);
+        nodes.forEach((node) => drawParentLink(node));
+        nodes.forEach((node) => drawBone(node, node.id === state.selectedNodeId));
       }
 
       function bowDebugLabel(node) {
@@ -4816,8 +5648,101 @@
         drawTexturedMesh(image, source, dest, alpha);
       }
 
-      function resolveRestPartTransform(restPart, useCurrentPose = false) {
+      function rigidPointToWorld(pose, point) {
+        const angle = (pose.rotation || 0) * Math.PI / 180;
+        return { x: pose.x + point.x * Math.cos(angle) - point.y * Math.sin(angle), y: pose.y + point.x * Math.sin(angle) + point.y * Math.cos(angle) };
+      }
+
+      function rigidPointToLocal(pose, point) {
+        const angle = -(pose.rotation || 0) * Math.PI / 180;
+        const x = point.x - pose.x, y = point.y - pose.y;
+        return { x: x * Math.cos(angle) - y * Math.sin(angle), y: x * Math.sin(angle) + y * Math.cos(angle) };
+      }
+
+      function rigidParentPose(type, id, useCurrentPose = false, seen = new Set()) {
+        const parent = state.nodes.find((node) => node.id === id);
+        if (!parent || seen.has(id)) return null;
+        if (type === "bone") {
+          const pose = useCurrentPose ? worldPose(parent) : restWorldPose(parent);
+          return { x: pose.worldX, y: pose.worldY, rotation: pose.worldRotation };
+        }
+        if (type !== "piece" || !parent.attachment?.fullSkin || !parent.attachment.restPart) return null;
+        const next = new Set(seen); next.add(id);
+        const rest = resolveRestPartTransform(parent.attachment.restPart, false, next);
+        if (!useCurrentPose) return rest;
+        const ownParent = parent.attachment.restPart.rigidParentId;
+        const typeOfParent = parent.attachment.restPart.rigidParentType;
+        const base = ownParent && rigidParentPose(typeOfParent, ownParent, false, next);
+        const currentBase = ownParent && rigidParentPose(typeOfParent, ownParent, true, next);
+        let current = resolveRestPartTransform(parent.attachment.restPart, true, next);
+        const bone = state.nodes.find((node) => (parent.attachment.skinBoneIds || []).includes(node.id));
+        if (!bone) return current;
+        const from = restWorldPose(bone), to = worldPose(bone);
+        const undoParent = currentBase && base && boneFollowsRigidParent(bone, parent.attachment.restPart);
+        const localCurrent = undoParent ? rigidPointToWorld(base, rigidPointToLocal(currentBase, { x: to.worldX, y: to.worldY })) : { x: to.worldX, y: to.worldY };
+        const relativeRotation = to.worldRotation - (undoParent ? currentBase.rotation - base.rotation : 0);
+        const fromFrame = { x: from.worldX, y: from.worldY, rotation: from.worldRotation };
+        const toFrame = { x: localCurrent.x, y: localCurrent.y, rotation: relativeRotation };
+        let point = rigidPointToWorld(toFrame, rigidPointToLocal(fromFrame, rest));
+        let rotation = rest.rotation + relativeRotation - from.worldRotation;
+        if (currentBase && base) {
+          point = rigidPointToWorld(currentBase, rigidPointToLocal(base, point));
+          rotation += currentBase.rotation - base.rotation;
+        }
+        return { ...current, ...point, rotation };
+      }
+
+      function wouldCreatePieceParentCycle(piece, type, id) {
+        if (type !== "piece" || !piece) return false;
+        const seen = new Set([piece.id]);
+        let next = id;
+        while (next) {
+          if (seen.has(next)) return true;
+          seen.add(next);
+          const item = state.nodes.find((node) => node.id === next);
+          const part = item?.attachment?.restPart;
+          next = part?.rigidParentType === "piece" ? part.rigidParentId : null;
+        }
+        return false;
+      }
+
+      function setPieceRigidParent(piece, type, id) {
+        if (!piece?.attachment?.fullSkin || !piece.attachment.restPart) return false;
+        const part = piece.attachment.restPart;
+        const world = resolveRestPartTransform(part, false);
+        if (id && (wouldCreatePieceParentCycle(piece, type, id) || !rigidParentPose(type, id))) return false;
+        const parent = id ? rigidParentPose(type, id) : null;
+        const local = parent ? rigidPointToLocal(parent, world) : world;
+        piece.attachment.restPart = { ...part, parentBoneId: null, rigidParentType: parent ? type : null, rigidParentId: parent ? id : null, x: local.x, y: local.y, rotation: world.rotation - (parent?.rotation || 0) };
+        return true;
+      }
+
+      function migrateLegacyPieceParents() {
+        state.nodes.forEach((piece) => {
+          const part = piece.attachment?.restPart;
+          const parent = state.nodes.find((node) => node.id === piece.parentId);
+          if (
+            piece.role !== "piece" ||
+            !piece.attachment?.fullSkin ||
+            !part ||
+            part.rigidParentId ||
+            part.parentBoneId ||
+            parent?.role !== "piece" ||
+            !parent.attachment?.fullSkin ||
+            !parent.attachment.restPart
+          ) return;
+          if (setPieceRigidParent(piece, "piece", parent.id)) piece.parentId = null;
+        });
+      }
+
+      function resolveRestPartTransform(restPart, useCurrentPose = false, seen = new Set()) {
         if (!restPart) return null;
+        if (restPart.rigidParentId) {
+          const parent = rigidParentPose(restPart.rigidParentType, restPart.rigidParentId, useCurrentPose, seen);
+          if (!parent) return { ...restPart };
+          const world = rigidPointToWorld(parent, { x: restPart.x || 0, y: restPart.y || 0 });
+          return { ...restPart, ...world, rotation: (restPart.rotation || 0) + parent.rotation };
+        }
         const parentBoneId = restPart.parentBoneId ? String(restPart.parentBoneId) : null;
         if (!parentBoneId) return { ...restPart };
         const parentNode = state.nodes.find((node) => node.id === parentBoneId);
@@ -4837,6 +5762,13 @@
 
       function setResolvedRestPartTransform(restPart, patch, useCurrentPose = false) {
         if (!restPart) return null;
+        if (restPart.rigidParentId) {
+          const parent = rigidParentPose(restPart.rigidParentType, restPart.rigidParentId, useCurrentPose);
+          if (!parent) return { ...restPart };
+          const world = resolveRestPartTransform(restPart, useCurrentPose);
+          const local = rigidPointToLocal(parent, { x: patch.x ?? world.x, y: patch.y ?? world.y });
+          return { ...restPart, ...local, rotation: (patch.rotation ?? world.rotation) - parent.rotation, ...(patch.scale !== undefined ? { scale: patch.scale } : {}) };
+        }
         const parentBoneId = restPart.parentBoneId ? String(restPart.parentBoneId) : null;
         if (!parentBoneId) {
           return {
@@ -4866,47 +5798,70 @@
         };
       }
 
+      function boneFollowsRigidParent(bone, part, seen = new Set()) {
+        if (!part?.rigidParentId || seen.has(part.rigidParentId)) return false;
+        seen.add(part.rigidParentId);
+        const parent = state.nodes.find((node) => node.id === part.rigidParentId);
+        if (!parent) return false;
+        let current = bone;
+        const ancestors = new Set();
+        while (current && !ancestors.has(current.id)) {
+          ancestors.add(current.id);
+          if (part.rigidParentType === "bone" && current.id === parent.id) return true;
+          if (part.rigidParentType === "piece" && (parent.attachment?.skinBoneIds || []).includes(current.id)) return true;
+          current = state.nodes.find((node) => node.id === current.parentId);
+        }
+        return part.rigidParentType === "piece" && boneFollowsRigidParent(bone, parent.attachment?.restPart, seen);
+      }
+
       function drawFullSkinAttachment(attachment, image, alpha = attachment.alpha, useCurrentPose = true) {
         const restPart = resolveRestPartTransform(attachment.restPart, false);
+        const parentRest = attachment.restPart?.rigidParentId ? rigidParentPose(attachment.restPart.rigidParentType, attachment.restPart.rigidParentId, false) : null;
+        const parentCurrent = useCurrentPose && parentRest ? rigidParentPose(attachment.restPart.rigidParentType, attachment.restPart.rigidParentId, true) : parentRest;
+        const parentDelta = (point) => parentCurrent && parentRest ? rigidPointToWorld(parentCurrent, rigidPointToLocal(parentRest, point)) : point;
         const segments = (attachment.skinBoneIds || [])
           .map((nodeId) => state.nodes.find((item) => item.id === nodeId))
           .filter(Boolean)
           .map((boneNode) => {
             const pose = useCurrentPose ? worldPose(boneNode) : restWorldPose(boneNode);
             const rest = restWorldPose(boneNode);
+            const undoParent = useCurrentPose && parentRest && parentCurrent && boneFollowsRigidParent(boneNode, attachment.restPart);
+            const toParentRest = (point) => undoParent ? rigidPointToWorld(parentRest, rigidPointToLocal(parentCurrent, point)) : point;
             return {
               restStart: { x: rest.worldX, y: rest.worldY },
               restEnd: endPoint(rest),
-              start: { x: pose.worldX, y: pose.worldY },
-              end: endPoint(pose),
+              start: toParentRest({ x: pose.worldX, y: pose.worldY }),
+              end: toParentRest(endPoint(pose)),
             };
           });
         if (!restPart) return;
         if (segments.length === 0) {
-          drawRestPartImage(image, restPart, alpha);
+          drawRestPartImage(image, resolveRestPartTransform(attachment.restPart, useCurrentPose), alpha);
           return;
         }
 
         const cols = Math.max(3, Math.round(Number(attachment.meshCols) || (restPart.partId === "torso" ? 5 : 4)));
         const rows = Math.max(6, Math.round(Number(attachment.meshRows) || segments.length * 5));
+        const bounds = imageMeshBounds(image);
+        const silhouetteRows = imageMeshRowBounds(image, bounds, rows);
         const source = [];
         const dest = [];
         for (let row = 0; row <= rows; row += 1) {
-          const v = row / rows;
+          const silhouette = silhouetteRows[row] || { y: bounds.top + ((bounds.bottom - bounds.top) * row) / rows, left: bounds.left, right: bounds.right };
           const sourceRow = [];
           const destRow = [];
           for (let col = 0; col <= cols; col += 1) {
             const u = col / cols;
             const sourcePoint = {
-              x: image.width * u,
-              y: image.height * v,
+              x: silhouette.left + (silhouette.right - silhouette.left) * u,
+              y: silhouette.y,
             };
             sourceRow.push(sourcePoint);
             destRow.push(
-              deformByAttachmentSegments(
+              parentDelta(deformByAttachmentSegments(
                 imagePointToFullSkinRest(sourcePoint, image, restPart),
                 segments,
-              ),
+              )),
             );
           }
           source.push(sourceRow);
@@ -5669,7 +6624,7 @@
         if (!effectiveParentId) return;
         const parent = cachedNodeById(effectiveParentId);
         if (!parent || !isCanvasVisibleNode(node) || !isCanvasVisibleNode(parent)) return;
-        const parentEnd = endPoint(worldPose(parent));
+        const parentEnd = boneParentAnchor(node, worldPose(parent));
         const pose = worldPose(node);
         const linkPoint = isTempParentBoundArrowCarrier(node)
           ? arrowGripWorldPointForNode(node) || { x: pose.worldX, y: pose.worldY }
@@ -5802,6 +6757,8 @@
         renderActionList();
         renderNodeList();
         renderPieceList();
+        renderPieceBonePicker();
+        renderPieceParentPicker();
         renderProperties();
         renderBindingPanel();
         renderTimeline();
@@ -5809,6 +6766,7 @@
         renderStageWorldStatus();
         renderJsonPreview();
         drawStage();
+        drawMotionReferenceImage();
       }
 
       function renderDragFrame() {
@@ -5817,6 +6775,7 @@
         renderStatus();
         renderStageWorldStatus();
         drawStage();
+        drawMotionReferenceImage();
       }
 
       function renderSpineUnitBindingControls() {
@@ -5865,7 +6824,7 @@
 
       function renderNodeList() {
         el.nodeList.innerHTML = "";
-        sortedNodes().forEach((node) => {
+        sortedNodes().filter(isEditableBoneNode).forEach((node) => {
           const hiddenTag = isNodeVisibleAtFrame(node) ? "" : ' <span class="node-hidden">(hidden)</span>';
           const button = document.createElement("button");
           button.className = `node-item${node.id === state.selectedNodeId ? " active" : ""}`;
@@ -5935,7 +6894,7 @@
       }
 
       function legAssetUrl(filename, unitType = state.currentUnitType) {
-        const basePath = spineUnitImageBasePath(unitType);
+        const basePath = filename.startsWith("psd-imports/") ? rootLegAssetBasePath : spineUnitImageBasePath(unitType);
         return `${basePath}${filename
           .split("/")
           .map((part) => encodeURIComponent(part))
@@ -6410,7 +7369,7 @@
 
       function participatesInGenericJointSolver(node, frame = state.currentFrame) {
         if (isBowRigNode(node)) return false;
-        if (node?.lockedTransform) return false;
+        if (node?.role === "piece" || node?.lockedTransform) return false;
         return !isTempParentBoundArrowCarrier(node, frame) && !isTempParentBoundSlashFxCarrier(node, frame);
       }
 
@@ -6444,6 +7403,68 @@
         const ids = new Set(piece.attachment.skinBoneIds || []);
         ids.add(nodeId);
         piece.attachment.skinBoneIds = [...ids];
+      }
+
+      function renderPieceBonePicker() {
+        const select = el.pieceBoneSelect;
+        const button = el.togglePieceBoneBindingBtn;
+        const piece = selectedPieceNode();
+        const bones = state.nodes.filter(isEditableBoneNode);
+        const previous = select.value;
+        const boundIds = new Set(piece?.attachment?.skinBoneIds || []);
+        select.replaceChildren();
+        bones.forEach((bone) => {
+          const option = document.createElement("option");
+          option.value = bone.id;
+          option.textContent = (boundIds.has(bone.id) ? "✓ " : "") + (bone.name || bone.id);
+          select.appendChild(option);
+        });
+        if (bones.some((bone) => bone.id === previous)) select.value = previous;
+        select.disabled = !isBindingMode() || !piece?.attachment?.fullSkin || !bones.length;
+        button.disabled = select.disabled;
+        button.textContent = boundIds.has(select.value) ? "解除该骨骼绑定" : "绑定该骨骼";
+      }
+
+      function toggleSelectedPieceBoneBinding() {
+        const piece = selectedPieceNode();
+        const boneId = el.pieceBoneSelect.value;
+        if (!isBindingMode() || !piece?.attachment?.fullSkin || !state.nodes.some((node) => node.id === boneId && isEditableBoneNode(node))) return;
+        const ids = new Set(piece.attachment.skinBoneIds || []);
+        const wasBound = ids.has(boneId);
+        if (wasBound) ids.delete(boneId);
+        else ids.add(boneId);
+        piece.attachment.skinBoneIds = [...ids];
+        renderAll();
+        toast(wasBound ? "已解除当前物块的骨骼绑定。" : "已将骨骼绑定到当前物块。");
+      }
+
+      function renderPieceParentPicker() {
+        const select = el.pieceParentSelect;
+        const piece = selectedPieceNode();
+        select.replaceChildren();
+        const none = document.createElement("option");
+        none.value = ""; none.textContent = "无父级"; select.appendChild(none);
+        state.nodes.forEach((node) => {
+          const types = [];
+          if (node.attachment?.fullSkin && node.attachment.restPart && node.id !== piece?.id && !wouldCreatePieceParentCycle(piece, "piece", node.id)) types.push("piece");
+          if (isEditableBoneNode(node)) types.push("bone");
+          types.forEach((type) => {
+            const option = document.createElement("option");
+            option.value = type + ":" + node.id;
+            option.textContent = (type === "piece" ? "物块：" : "骨骼：") + (node.name || node.id);
+            select.appendChild(option);
+          });
+        });
+        const part = piece?.attachment?.restPart;
+        select.value = part?.rigidParentId ? part.rigidParentType + ":" + part.rigidParentId : "";
+        select.disabled = !isBindingMode() || !piece?.attachment?.fullSkin || !part || isPieceTransformLocked(piece);
+      }
+
+      function detachRigidChildren(parentId, parentType) {
+        state.nodes.forEach((piece) => {
+          const part = piece.attachment?.restPart;
+          if (part?.rigidParentId === parentId && part.rigidParentType === parentType) setPieceRigidParent(piece, null, null);
+        });
       }
 
       function boundSkinBoneIdsExcludingPiece(pieceId = null) {
@@ -7205,13 +8226,18 @@
         renderTimeStatus();
         el.playBtn.textContent = state.playing ? "暂停" : "播放";
         el.viewToggleBtn.textContent = state.renderMode === "texture" ? "骨骼视图" : "贴图视图";
+        el.motionInteractionModeBtn.textContent = state.motionInteractionMode === "image" ? "切到调整 Spine" : "切到对齐图片";
+        el.motionInteractionModeBtn.classList.toggle("active", state.motionInteractionMode === "spine");
+        el.nodeSegmentationViewBtn.textContent = state.showNodeSegmentationView ? "关闭节点分区" : "节点分区视图";
+        el.nodeSegmentationViewBtn.classList.toggle("active", state.showNodeSegmentationView);
         el.skeletonOverlayBtn.textContent = state.showSkeletonOverlay ? "隐藏骨架" : "显示骨架";
         el.skeletonOverlayBtn.classList.toggle("active", state.showSkeletonOverlay);
         if (el.specialAnchorToggleBtn) {
           el.specialAnchorToggleBtn.textContent = state.showSpecialAnchorBones ? "隐藏轮廓锚点" : "显示轮廓锚点";
           el.specialAnchorToggleBtn.classList.toggle("active", state.showSpecialAnchorBones);
         }
-        el.nodeModeBtn.classList.toggle("active", state.editMode === "node");
+        el.ragdollModeBtn.classList.toggle("active", state.editMode === "ragdoll");
+        el.gridModeBtn.classList.toggle("active", state.editMode === "grid");
         el.boneModeBtn.classList.toggle("active", state.editMode === "bone");
         el.stretchModeBtn.classList.toggle("active", state.editMode === "stretch");
         if (el.bindingNodeModeBtn) el.bindingNodeModeBtn.classList.toggle("active", bindingNodeModeActive);
@@ -7295,6 +8321,7 @@
         state.selectedPieceNodeId = null;
         state.bindingBoneTool = null;
         state.pendingFreeBoneStart = null;
+        state.pendingBoneParent = null;
         state.playing = false;
         dynamicScarves.clear();
         state.arrowVisibilityTracks = cloneArrowVisibilityTracks(data.arrowVisibilityTracks);
@@ -7307,6 +8334,7 @@
           id: String(node.id || uid("node")),
           name: String(node.name || "node"),
           parentId: node.parentId || null,
+          parentEndpoint: node.parentEndpoint === "start" ? "start" : "end",
           x: Number(node.x) || 0,
           y: Number(node.y) || 0,
           rotation: Number(node.rotation) || 0,
@@ -7321,6 +8349,7 @@
           bindPose: normalizeBindPose(node.bindPose || node),
           attachment: normalizeAttachment(node.attachment),
         }));
+        migrateLegacyPieceParents();
         restoreLegAssetImages(options.unitType || state.currentUnitType);
         state.timelines = normalizeTimelineMap(data.timelines, state.duration);
         state.actions = normalizeActions(data.actions);
@@ -7340,6 +8369,7 @@
           state.slashFxActionHiddenMap = cloneSlashFxActionHiddenMap(activeAction.slashFxActionHiddenMap);
           hydrateBowRigTimelineMap(state.timelines);
         }
+        fitStageViewToContent();
       }
 
       function migrateLegacySwordAttachments() {
@@ -7537,6 +8567,8 @@
                   scale: Math.max(0.001, Number(attachment.restPart.scale) || 1),
                   rotation: Number(attachment.restPart.rotation) || 0,
                   parentBoneId: attachment.restPart.parentBoneId ? String(attachment.restPart.parentBoneId) : null,
+                  rigidParentType: ["piece", "bone"].includes(attachment.restPart.rigidParentType) ? attachment.restPart.rigidParentType : null,
+                  rigidParentId: attachment.restPart.rigidParentId ? String(attachment.restPart.rigidParentId) : null,
                   anchorX: Number.isFinite(Number(attachment.restPart.anchorX))
                     ? Number(attachment.restPart.anchorX)
                     : 0.5,
@@ -7805,6 +8837,7 @@
           ? localFromWorldByParentPose(parentPose, { x: pose.worldX, y: pose.worldY })
           : { x: pose.worldX, y: pose.worldY };
         node.parentId = nextParentId;
+        node.parentEndpoint = "end";
         node.x = local.x;
         node.y = local.y;
         node.rotation = pose.worldRotation - (parentPose?.worldRotation || 0);
@@ -8739,7 +9772,10 @@
               : jointRadius;
             if (allowJointHits && distance(point, end) <= effectiveJointRadius) {
               const childAtJoint = firstChildOf(node.id);
-              if (childAtJoint) {
+            if (childAtJoint && state.editMode === "grid") {
+              return { type: "end", node, jointId: endJointId(node) };
+            }
+            if (childAtJoint) {
                 return { type: "origin", node: childAtJoint, jointId: endJointId(node) };
               }
               return { type: "end", node, jointId: endJointId(node) };
@@ -8833,15 +9869,23 @@
           sortedNodes().find(
             (node) =>
               effectiveParentIdForNode(node) === parentId &&
+              node.parentEndpoint !== "start" &&
               participatesInGenericJointSolver(node) &&
               isCanvasVisibleNode(node),
           ) || null
         );
       }
 
-      function startJointId(node) {
+      function startJointId(node, seen = new Set()) {
+        if (seen.has(node.id)) return `base:${node.id}`;
+        seen.add(node.id);
         const effectiveParentId = effectiveParentIdForNode(node);
-        return effectiveParentId ? endJointId({ id: effectiveParentId }) : `base:${node.id}`;
+        if (!effectiveParentId) return `base:${node.id}`;
+        if (node.parentEndpoint === "start") {
+          const parent = state.nodes.find((item) => item.id === effectiveParentId);
+          if (parent) return startJointId(parent, seen);
+        }
+        return endJointId({ id: effectiveParentId });
       }
 
       function endJointId(node) {
@@ -8870,7 +9914,7 @@
         const parent = state.nodes.find((item) => item.id === effectiveParentId);
         if (!parent) return world;
         const p = worldPose(parent);
-        const anchor = endPoint(p);
+        const anchor = boneParentAnchor(node, p);
         const dx = world.x - anchor.x;
         const dy = world.y - anchor.y;
         const rad = (-p.worldRotation * Math.PI) / 180;
@@ -8936,6 +9980,45 @@
         }
 
         applySolvedJointPositions(positions);
+      }
+
+      function solveSelectedNodeDrag(node, dragType, targetWorld) {
+        if (!node || !drag) return;
+        if (dragType === "origin") {
+          moveBoneRigid(
+            node,
+            { x: targetWorld.x - drag.start.x, y: targetWorld.y - drag.start.y },
+            drag.startWorldOrigin,
+          );
+          return;
+        }
+        if (dragType === "end") {
+          applyBoneBetweenWorldPoints(node, drag.startWorldOrigin, targetWorld);
+        }
+      }
+
+      function moveGridJoint(jointId, targetWorld) {
+        if (!jointId || !targetWorld) return;
+        const connected = sortedNodeRefs()
+          .filter((node) => participatesInGenericJointSolver(node))
+          .map((node) => {
+            const pose = worldPose(node);
+            return {
+              node,
+              startJoint: startJointId(node),
+              endJoint: endJointId(node),
+              start: { x: pose.worldX, y: pose.worldY },
+              end: endPoint(pose),
+            };
+          })
+          .filter((edge) => edge.startJoint === jointId || edge.endJoint === jointId);
+        for (const edge of connected) {
+          if (edge.endJoint === jointId && edge.startJoint !== jointId) {
+            applyBoneBetweenWorldPoints(edge.node, edge.start, targetWorld);
+          } else if (edge.startJoint === jointId && edge.endJoint !== jointId) {
+            applyBoneBetweenWorldPoints(edge.node, targetWorld, edge.end);
+          }
+        }
       }
 
       function captureJointPositions() {
@@ -9045,6 +10128,7 @@
         if (!node?.parentId) return;
         const pose = worldPose(node);
         node.parentId = null;
+        node.parentEndpoint = "end";
         node.x = pose.worldX;
         node.y = pose.worldY;
         node.rotation = pose.worldRotation;
@@ -10661,14 +11745,29 @@
         if (!isBindingMode()) setWorkspaceMode("binding");
         state.bindingBoneTool = state.bindingBoneTool === tool ? null : tool;
         state.pendingFreeBoneStart = null;
+        state.pendingBoneParent = null;
         renderStatus();
+        drawStage();
         toast(
           state.bindingBoneTool === "from-node"
-            ? "From-node add: select a parent bone first, then click an end point on canvas"
+            ? "请点击画布中已有骨骼的起点或终点，再点击新骨骼的终点。"
             : state.bindingBoneTool === "free"
               ? "Free add: click a start point and then an end point on canvas"
               : "Bone add tool exited",
         );
+      }
+
+      function findBoneEndpointAtPoint(point) {
+        const radius = screenLengthToWorld(12);
+        let best = null;
+        for (const bone of sortedNodes().filter((node) => isCanvasVisibleNode(node))) {
+          const pose = worldPose(bone);
+          for (const [endpoint, position] of [["start", { x: pose.worldX, y: pose.worldY }], ["end", endPoint(pose)]]) {
+            const gap = distance(point, position);
+            if (gap <= radius && (!best || gap < best.gap)) best = { id: bone.id, endpoint, gap };
+          }
+        }
+        return best;
       }
 
       function handleBindingBoneToolClick(point) {
@@ -10679,12 +11778,20 @@
           return true;
         }
         if (state.bindingBoneTool === "from-node") {
-          const parent = selectedNode();
-          if (!parent) {
-            toast("Select a bone node as the start point first.");
+          if (!state.pendingBoneParent) {
+            const hit = findBoneEndpointAtPoint(point);
+            if (!hit) {
+              toast("请点击已有骨骼的起点或终点；第一根骨骼请使用自由添加。");
+              return true;
+            }
+            state.pendingBoneParent = hit;
+            toast("起点已选择，请点击新骨骼的终点。");
+            drawStage();
             return true;
           }
-          createBoneFromParent(parent, point);
+          const parent = state.nodes.find((node) => node.id === state.pendingBoneParent.id);
+          if (isEditableBoneNode(parent)) createBoneFromParent(parent, point, state.pendingBoneParent.endpoint);
+          state.pendingBoneParent = null;
           state.bindingBoneTool = null;
           renderAll();
           return true;
@@ -10703,15 +11810,16 @@
         return true;
       }
 
-      function createBoneFromParent(parent, endWorld) {
+      function createBoneFromParent(parent, endWorld, parentEndpoint = "end") {
         const parentPose = worldPose(parent);
-        const start = endPoint(parentPose);
+        const start = boneParentAnchor({ parentEndpoint }, parentPose);
         const id = uid("bone");
         const length = Math.max(4, distance(start, endWorld) / Math.max(0.001, Math.abs(parentPose.worldScaleX || 1)));
         const node = {
           id,
           name: `bone_${state.nodes.length}`,
           parentId: parent.id,
+          parentEndpoint,
           x: 0,
           y: 0,
           rotation: (Math.atan2(endWorld.y - start.y, endWorld.x - start.x) * 180) / Math.PI - parentPose.worldRotation,
@@ -10939,7 +12047,7 @@
             worldScaleY: node.scaleY ?? 1,
           };
         }
-        const anchor = endPoint(parentPose);
+        const anchor = boneParentAnchor(node, parentPose);
         const rad = (parentPose.worldRotation * Math.PI) / 180;
         const px = (node.x || 0) * (parentPose.worldScaleX || 1);
         const py = (node.y || 0) * (parentPose.worldScaleY || 1);
@@ -11782,12 +12890,13 @@
       function deleteSelectedPiece() {
         const piece = selectedPieceNode();
         if (!piece) return;
+        detachRigidChildren(piece.id, "piece");
         if (piece.role === "arrow-piece") delete state.arrowVisibilityTracks[piece.id];
         if (piece.role === "arrow-piece") delete state.arrowParentTracks[piece.id];
         if (piece.role === "slash-fx-piece") delete state.slashFxVisibilityTracks[piece.id];
         if (piece.role === "slash-fx-piece") delete state.slashFxParentTracks[piece.id];
         if (piece.role === "slash-fx-piece") delete state.slashFxActionHiddenMap[piece.id];
-        if (piece.role === "piece" && !boundBoneIdsForPiece(piece).length) {
+        if (piece.role === "piece") {
           state.nodes = state.nodes.filter((node) => node.id !== piece.id);
           delete state.timelines[piece.id];
           state.selectedNodeId = state.nodes[0]?.id || null;
@@ -11871,6 +12980,8 @@
         el.deleteNodeBtn.addEventListener("click", () => {
           const node = selectedNode();
           if (!node) return;
+          detachRigidChildren(node.id, "bone");
+          detachRigidChildren(node.id, "piece");
           const arrowPiece = arrowPieceForNode(node);
           const slashFxPiece = slashFxPieceForNode(node);
           if (state.nodes.length === 1) {
@@ -12024,6 +13135,26 @@
 
         el.exportBtn.addEventListener("click", downloadJson);
         el.importBtn.addEventListener("click", () => el.fileInput.click());
+        import("./spine-psd-ui.mjs").then(({ setupPsdImport }) => setupPsdImport({
+          applyProject(project, view) {
+            const previous = structuredClone(projectData());
+            const previousView = { ...state.stageView };
+            const previousRenderMode = state.renderMode;
+            try {
+              applyProjectData(project);
+              Object.assign(state.stageView, view);
+              state.renderMode = "texture";
+              renderAll();
+            } catch (error) {
+              applyProjectData(previous);
+              Object.assign(state.stageView, previousView);
+              state.renderMode = previousRenderMode;
+              renderAll();
+              throw error;
+            }
+          },
+          notify(message) { toast(message); },
+        })).catch((error) => console.error("PSD import initialization failed", error));
         el.fileInput.addEventListener("change", async () => {
           const file = el.fileInput.files[0];
           if (!file) return;
@@ -12094,6 +13225,16 @@
         if (el.autoBindUnboundBonesBtn) {
           el.autoBindUnboundBonesBtn.addEventListener("click", autoBindUnboundBonesToSelectedPiece);
         }
+        el.pieceParentSelect.addEventListener("change", () => {
+          const value = el.pieceParentSelect.value;
+          const separator = value.indexOf(":");
+          const type = separator < 0 ? null : value.slice(0, separator);
+          const id = separator < 0 ? null : value.slice(separator + 1);
+          if (!setPieceRigidParent(selectedPieceNode(), type, id)) toast("无法设置该父级。");
+          renderAll();
+        });
+        el.pieceBoneSelect.addEventListener("change", renderPieceBonePicker);
+        el.togglePieceBoneBindingBtn.addEventListener("click", toggleSelectedPieceBoneBinding);
         el.addPieceBtn.addEventListener("click", async () => {
           try {
             await addPieceFromLegAssetInput();
@@ -12127,6 +13268,16 @@
           state.renderMode = state.renderMode === "texture" ? "skeleton" : "texture";
           renderAll();
         });
+        el.motionInteractionModeBtn.addEventListener("click", () => {
+          syncMotionReferenceInteractionMode(state.motionInteractionMode === "image" ? "spine" : "image");
+          renderAll();
+          toast(state.motionInteractionMode === "image" ? "已切回对齐图片：拖拽和滚轮作用于参考图" : "已切到调整 Spine：拖拽和滚轮作用于 Spine");
+        });
+        el.nodeSegmentationViewBtn.addEventListener("click", () => {
+          state.showNodeSegmentationView = !state.showNodeSegmentationView;
+          state.showNodeLabels = !state.showNodeSegmentationView;
+          renderAll();
+        });
         el.skeletonOverlayBtn.addEventListener("click", () => {
           state.showSkeletonOverlay = !state.showSkeletonOverlay;
           renderAll();
@@ -12138,10 +13289,15 @@
           });
         }
         el.newProjectBtn.addEventListener("click", resetProject);
-        el.nodeModeBtn.addEventListener("click", () => {
-          state.editMode = "node";
+        el.ragdollModeBtn.addEventListener("click", () => {
+          state.editMode = "ragdoll";
           renderStatus();
-          toast("Node move: drag joint circles. Bone lengths are preserved and children propagate recursively.");
+          toast("布娃娃模式：拖动节点时按骨骼关系联动其他节点。");
+        });
+        el.gridModeBtn.addEventListener("click", () => {
+          state.editMode = "grid";
+          renderStatus();
+          toast("网格模式：只调整当前选中的节点，不调用父子链联动。");
         });
         el.boneModeBtn.addEventListener("click", () => {
           state.editMode = "bone";
@@ -12506,7 +13662,8 @@
               renderDragFrame();
               return;
             }
-            solveGenericJointDrag(drag.jointId, point);
+            if (state.editMode === "grid") moveGridJoint(drag.jointId, point);
+            else solveGenericJointDrag(drag.jointId, point);
           }
           if (drag.type === "bone" || drag.type === "arrow-piece-bone" || drag.type === "slash-fx-piece-bone") {
             moveBoneRigid(
@@ -12532,7 +13689,8 @@
               renderDragFrame();
               return;
             }
-            solveGenericJointDrag(drag.jointId, point);
+            if (state.editMode === "grid") moveGridJoint(drag.jointId, point);
+            else solveGenericJointDrag(drag.jointId, point);
           }
           renderDragFrame();
         };
@@ -12705,6 +13863,7 @@
       }
 
       bindEvents();
+      initMotionTracking().catch((error) => motionStatus(`跟踪模块加载失败：${error.message}`, "error"));
       resizeCanvas();
       const params = new URLSearchParams(window.location.search);
       if (params.get("sample") === "new") {

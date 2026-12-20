@@ -6,7 +6,6 @@
 
 当前应优先遵守的现行规则文档是：
 
-- [special-house-interface.md](D:/RPG_TG/docs/special-house-interface.md)
 - [architecture.md](D:/RPG_TG/docs/architecture.md)
 - [collaboration.md](D:/RPG_TG/docs/collaboration.md)
 - [frontend-conventions.md](D:/RPG_TG/docs/frontend-conventions.md)

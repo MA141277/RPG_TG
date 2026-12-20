@@ -198,3 +198,35 @@ test("dialogue typewriter runtime reveals everything immediately for reduced mot
   assert.equal(hints[0].classList.contains("is-visible"), true);
   assert.equal(scheduler.pendingCount(), 0);
 });
+
+test("room dialogue can retain a readable letter-by-letter reveal under reduced motion", () => {
+  const { markup } = renderDialogueTypewriterLines(["testtt1"], "room-dialogue__line", 100);
+  const characters = [...markup.matchAll(/data-dialogue-typewriter-delay-ms="(\d+)"/g)]
+    .map(([, delay]) => new FakeElement("c-dialogue-typewriter__char", Number(delay)));
+  const scheduler = createFakeTimingApi({ reducedMotion: true });
+  const playback = syncDialogueTypewriterRuntime(new FakeRoot(characters, []), scheduler.api, { reducedMotion: "typewriter" });
+
+  const visibleCount = () => characters.filter((character) => character.classList.contains("is-visible")).length;
+  assert.equal(visibleCount(), 1);
+  scheduler.runDue(99);
+  assert.equal(visibleCount(), 1);
+  scheduler.runDue(100);
+  assert.equal(visibleCount(), 2);
+  scheduler.runDue(599);
+  assert.equal(visibleCount(), 6);
+  scheduler.runDue(600);
+  assert.equal(visibleCount(), 7);
+  assert.equal(playback.finish(), false);
+});
+
+test("finishing active playback reveals the current line and consumes only one click", () => {
+  const character = new FakeElement("c-dialogue-typewriter__char", 100);
+  const scheduler = createFakeTimingApi();
+  const playback = syncDialogueTypewriterRuntime(new FakeRoot([character], []), scheduler.api);
+
+  assert.equal(character.classList.contains("is-visible"), false);
+  assert.equal(playback.finish(), true);
+  assert.equal(character.classList.contains("is-visible"), true);
+  assert.equal(scheduler.pendingCount(), 0);
+  assert.equal(playback.finish(), false);
+});

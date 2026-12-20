@@ -16797,17 +16797,6 @@ test("house renderer registry resolves renderers through the shared registration
   assert.doesNotMatch(source, /export const houseModuleViewRegistry: Record/);
 });
 
-test("special house interface documents builtin and mod-owned registration through one seam", () => {
-  const source = fs.readFileSync(
-    path.join(process.cwd(), "docs/special-house-interface.md"),
-    "utf8"
-  );
-
-  assert.match(source, /builtin/i);
-  assert.match(source, /mod-owned|mod-facing/i);
-  assert.match(source, /shared registration seam/i);
-});
-
 test("covered house flow is runtime-owned", () => {
   const {
     createHouseRuntimeBridge,

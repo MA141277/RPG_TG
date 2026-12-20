@@ -1,6 +1,7 @@
 import { DIALOGUE_TYPEWRITER_DELAY_DATA_ATTRIBUTE } from "../../dialogue-typewriter";
 
 type DialogueTypewriterRuntimeHandle = {
+  finish(): boolean;
   destroy(): void;
 };
 
@@ -19,14 +20,6 @@ const TYPEWRITER_HINT_SELECTOR = `.c-dialogue-typewriter-hint[${DIALOGUE_TYPEWRI
 const TYPEWRITER_VISIBLE_CLASS_NAME = "is-visible";
 const REDUCED_MOTION_MEDIA_QUERY = "(prefers-reduced-motion: reduce)";
 
-function createNoopHandle(): DialogueTypewriterRuntimeHandle {
-  return {
-    destroy() {
-      // No scheduled work to clear.
-    },
-  };
-}
-
 function readDelayMs(element: Element): number {
   const rawValue = element.getAttribute(DIALOGUE_TYPEWRITER_DELAY_DATA_ATTRIBUTE);
   const parsed = Number(rawValue);
@@ -43,7 +36,8 @@ function shouldRevealImmediately(timingApi: DialogueTypewriterTimingApi): boolea
 
 export function syncDialogueTypewriterRuntime(
   root: ParentNode,
-  timingApi: DialogueTypewriterTimingApi = globalThis
+  timingApi: DialogueTypewriterTimingApi = globalThis,
+  { reducedMotion = "instant" }: { reducedMotion?: "instant" | "typewriter" } = {}
 ): DialogueTypewriterRuntimeHandle {
   const characters = Array.from(
     root.querySelectorAll<HTMLElement>(TYPEWRITER_CHAR_SELECTOR)
@@ -53,12 +47,17 @@ export function syncDialogueTypewriterRuntime(
   );
   const nodes = [...characters, ...hints];
 
-  if (nodes.length === 0) {
-    return createNoopHandle();
-  }
-
-  const revealImmediately = shouldRevealImmediately(timingApi);
+  const revealImmediately = reducedMotion === "instant" && shouldRevealImmediately(timingApi);
   const timeoutIds: Array<ReturnType<typeof globalThis.setTimeout>> = [];
+  let destroyed = false;
+
+  function destroy() {
+    destroyed = true;
+    for (const timeoutId of timeoutIds) {
+      timingApi.clearTimeout(timeoutId);
+    }
+    timeoutIds.length = 0;
+  }
 
   for (const node of nodes) {
     node.classList.remove(TYPEWRITER_VISIBLE_CLASS_NAME);
@@ -85,10 +84,18 @@ export function syncDialogueTypewriterRuntime(
   }
 
   return {
-    destroy() {
-      for (const timeoutId of timeoutIds) {
-        timingApi.clearTimeout(timeoutId);
+    finish() {
+      if (destroyed) return false;
+      const unrevealed = nodes.filter((node) =>
+        node.isConnected && !node.classList.contains(TYPEWRITER_VISIBLE_CLASS_NAME)
+      );
+      if (unrevealed.length === 0) return false;
+      destroy();
+      for (const node of unrevealed) {
+        node.classList.add(TYPEWRITER_VISIBLE_CLASS_NAME);
       }
+      return true;
     },
+    destroy,
   };
 }

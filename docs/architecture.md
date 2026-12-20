@@ -89,7 +89,6 @@ GlobalUI
 - 不在 `main.ts` 写具体 house 分支
 - 统一走 `moduleId -> registry -> runtime`
 
-详见 [special-house-interface.md](D:/RPG_TG/docs/special-house-interface.md)。
 
 ### Event / Scene / Action
 
